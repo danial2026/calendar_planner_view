@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+* Add `noEventsLabel` property to `CalendarPlannerView` for customizable no-events message. Default is 'No events scheduled'.
+
 ## 0.3.2
 
 * Refactored `CalendarPlannerView` layout by removing unnecessary `Expanded` and `Flexible` widgets.

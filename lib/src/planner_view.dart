@@ -241,6 +241,7 @@ class CalendarPlannerView extends HookWidget {
     this.selectedDate,
     this.listBuilder,
     this.showListView = false,
+    this.noEventsLabel = 'No events scheduled',
   });
 
   /// List of events to display in the calendar
@@ -747,6 +748,9 @@ class CalendarPlannerView extends HookWidget {
   /// When true, uses listBuilder if provided, otherwise shows a default list
   /// When false, shows the traditional timeline view with time labels
   final bool showListView;
+
+  /// Label for "No events scheduled" in the default list view.
+  final String noEventsLabel;
 
   String _formattedDate(DateTime date) {
     return CalendarDateUtils.formatDate(date,
@@ -1348,7 +1352,7 @@ class CalendarPlannerView extends HookWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No events scheduled',
+              noEventsLabel,
               style: theme.textTheme.titleMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
