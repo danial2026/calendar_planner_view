@@ -91,7 +91,8 @@ List<CalendarEvent> _generateMockEvents({
     // Assign random column and title
     String columnId = usedColumns[random.nextInt(usedColumns.length)];
     String title = titles[random.nextInt(titles.length)];
-    String description = '$title event in $columnId column for day $day, ${duration}min';
+    String description =
+        '$title event in $columnId column for day $day, ${duration}min';
 
     // Create and add the event
     events.add(
@@ -102,7 +103,9 @@ List<CalendarEvent> _generateMockEvents({
         color: colors[random.nextInt(colors.length)],
         description: description,
         columnId: columnId,
-        id: includeIds ? 'event_${i + 1}' : null, // Generate unique ID if requested
+        id: includeIds
+            ? 'event_${i + 1}'
+            : null, // Generate unique ID if requested
       ),
     );
   }

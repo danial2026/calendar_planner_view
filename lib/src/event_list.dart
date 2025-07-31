@@ -243,9 +243,13 @@ class EventList extends StatelessWidget {
 
                 // Current time indicator (only for today)
                 if (showCurrentTimeIndicator == true &&
-                    (events.isNotEmpty && selectedDate.year == now.year && selectedDate.month == now.month && selectedDate.day == now.day))
+                    (events.isNotEmpty &&
+                        selectedDate.year == now.year &&
+                        selectedDate.month == now.month &&
+                        selectedDate.day == now.day))
                   Positioned(
-                    top: ((now.hour - startHour) * 60 + now.minute) * minuteHeight,
+                    top: ((now.hour - startHour) * 60 + now.minute) *
+                        minuteHeight,
                     left: 0,
                     right: 0,
                     child: Container(
@@ -264,36 +268,52 @@ class EventList extends StatelessWidget {
 
                 // Events
                 ...events.map((event) {
-                  if (event.startTime.isBefore(startTime) || event.endTime.isAfter(endTime)) {
+                  if (event.startTime.isBefore(startTime) ||
+                      event.endTime.isAfter(endTime)) {
                     return const SizedBox.shrink();
                   }
 
-                  final startMinutes = (event.startTime.hour * 60 + event.startTime.minute - startHour * 60).toDouble();
-                  final endMinutes = (event.endTime.hour * 60 + event.endTime.minute - startHour * 60).toDouble();
+                  final startMinutes = (event.startTime.hour * 60 +
+                          event.startTime.minute -
+                          startHour * 60)
+                      .toDouble();
+                  final endMinutes = (event.endTime.hour * 60 +
+                          event.endTime.minute -
+                          startHour * 60)
+                      .toDouble();
                   final duration = (endMinutes - startMinutes).toDouble();
 
                   // Determine column position
                   int columnIndex = 0;
                   if (columns.isNotEmpty) {
                     if (event.columnId != null) {
-                      columnIndex = columns.indexWhere((col) => col.id == event.columnId);
+                      columnIndex =
+                          columns.indexWhere((col) => col.id == event.columnId);
                       if (columnIndex == -1) columnIndex = 0;
                     }
                   }
 
                   // Calculate overlapping events within the same column
-                  final columnEvents = eventsByColumn[columns.isNotEmpty ? columns[columnIndex].id : 'default']!;
-                  final overlapInfo = _calculateOverlappingEvents(columnEvents, startTime, endTime)[event] ?? (false, 0, 1);
+                  final columnEvents = eventsByColumn[columns.isNotEmpty
+                      ? columns[columnIndex].id
+                      : 'default']!;
+                  final overlapInfo = _calculateOverlappingEvents(
+                          columnEvents, startTime, endTime)[event] ??
+                      (false, 0, 1);
                   final isOverlapping = overlapInfo.$1;
                   final overlapIndex = overlapInfo.$2;
                   final totalOverlapping = overlapInfo.$3;
 
                   // If there are multiple events with the same startTime, show them in a row
-                  final sameStartTimeEvents = columnEvents.where((e) => e.startTime == event.startTime).toList();
+                  final sameStartTimeEvents = columnEvents
+                      .where((e) => e.startTime == event.startTime)
+                      .toList();
                   if (sameStartTimeEvents.length > 1) {
                     final sameStartIndex = sameStartTimeEvents.indexOf(event);
                     final eventWidth = columnWidth / sameStartTimeEvents.length;
-                    final eventLeft = 4.0 + (columnWidth * columnIndex) + (eventWidth * sameStartIndex);
+                    final eventLeft = 4.0 +
+                        (columnWidth * columnIndex) +
+                        (eventWidth * sameStartIndex);
 
                     return Positioned(
                       top: startMinutes * minuteHeight,
@@ -331,7 +351,9 @@ class EventList extends StatelessWidget {
 
                   // Default: use overlap logic
                   final eventWidth = columnWidth / totalOverlapping;
-                  final eventLeft = 4.0 + (columnWidth * columnIndex) + (eventWidth * overlapIndex);
+                  final eventLeft = 4.0 +
+                      (columnWidth * columnIndex) +
+                      (eventWidth * overlapIndex);
 
                   return Positioned(
                     top: startMinutes * minuteHeight,
@@ -382,7 +404,9 @@ class EventList extends StatelessWidget {
     final result = <CalendarEvent, (bool, int, int)>{};
     final sortedEvents = events
         .where((event) =>
-            event.startTime.year == startTime.year && event.startTime.month == startTime.month && event.startTime.day == startTime.day)
+            event.startTime.year == startTime.year &&
+            event.startTime.month == startTime.month &&
+            event.startTime.day == startTime.day)
         .toList()
       ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
@@ -503,7 +527,9 @@ class DefaultEventCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (event.description != null && height != null && height! > 60) ...[
+              if (event.description != null &&
+                  height != null &&
+                  height! > 60) ...[
                 const SizedBox(height: 4),
                 Flexible(
                   child: Text(

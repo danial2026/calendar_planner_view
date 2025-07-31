@@ -6,6 +6,9 @@ A customizable daily calendar planner view with time-based events and Material 3
 
 ## Screenshots
 
+| ![View Toggle Demo](https://raw.githubusercontent.com/danial2026/calendar_planner_view/main/assets/view-toggle-demo.jpg) | ![Custom List Builder Demo](https://raw.githubusercontent.com/danial2026/calendar_planner_view/main/assets/custom-list-builder-demo.jpg) |
+|------------------------------------|------------------------------------|
+
 | ![Dropdown All View](https://raw.githubusercontent.com/danial2026/calendar_planner_view/main/assets/jp-dropdown-all-view.jpg) | ![Dropdown Meeting View](https://raw.githubusercontent.com/danial2026/calendar_planner_view/main/assets/jp-dropdown-meeting-view.jpg) |
 |------------------------------------|------------------------------------|
 

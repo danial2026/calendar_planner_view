@@ -15,7 +15,8 @@ class CustomJapaneseEventsDemo extends StatefulWidget {
   const CustomJapaneseEventsDemo({super.key});
 
   @override
-  State<CustomJapaneseEventsDemo> createState() => _CustomJapaneseEventsDemoState();
+  State<CustomJapaneseEventsDemo> createState() =>
+      _CustomJapaneseEventsDemoState();
 }
 
 class _CustomJapaneseEventsDemoState extends State<CustomJapaneseEventsDemo> {
@@ -169,10 +170,31 @@ class _CustomJapaneseEventsDemoState extends State<CustomJapaneseEventsDemo> {
   bool _loading = true;
 
   /// Japanese weekday names (月, 火, 水, 木, 金, 土, 日)
-  static const List<String> japaneseWeekdays = ['月', '火', '水', '木', '金', '土', '日'];
+  static const List<String> japaneseWeekdays = [
+    '月',
+    '火',
+    '水',
+    '木',
+    '金',
+    '土',
+    '日'
+  ];
 
   /// Japanese month names
-  static const List<String> japaneseMonths = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  static const List<String> japaneseMonths = [
+    '1月',
+    '2月',
+    '3月',
+    '4月',
+    '5月',
+    '6月',
+    '7月',
+    '8月',
+    '9月',
+    '10月',
+    '11月',
+    '12月'
+  ];
 
   @override
   void initState() {
@@ -237,10 +259,11 @@ class _CustomJapaneseEventsDemoState extends State<CustomJapaneseEventsDemo> {
               color: Colors.black87,
               fontWeight: FontWeight.bold,
             ),
-        modalTodayButtonTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Colors.black87,
-              fontWeight: FontWeight.w600,
-            ),
+        modalTodayButtonTextStyle:
+            Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w600,
+                ),
         calendarTitleStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Colors.black87,
               fontWeight: FontWeight.bold,
@@ -286,7 +309,8 @@ class _CustomJapaneseEventsDemoState extends State<CustomJapaneseEventsDemo> {
           (id: 'meetings', title: 'Meetings'),
         ],
         columnLabelType: ColumnLabelType.dropdown,
-        loadingBuilder: (context) => Center(child: CircularProgressIndicator(color: Colors.pink[300])),
+        loadingBuilder: (context) =>
+            Center(child: CircularProgressIndicator(color: Colors.pink[300])),
         scrollController: scrollController,
         isLoading: _loading,
         loadingOverlayColor: Colors.black12,

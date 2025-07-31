@@ -81,7 +81,8 @@ class CalendarDateUtils {
   }
 
   /// Format date with given format and locale
-  static String formatDate(DateTime date, {required String format, String locale = 'en'}) {
+  static String formatDate(DateTime date,
+      {required String format, String locale = 'en'}) {
     try {
       return DateFormat(format, locale).format(date);
     } catch (_) {

@@ -24,10 +24,31 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
   bool _loading = true;
 
   /// Japanese weekday names (月, 火, 水, 木, 金, 土, 日)
-  static const List<String> japaneseWeekdays = ['月', '火', '水', '木', '金', '土', '日'];
+  static const List<String> japaneseWeekdays = [
+    '月',
+    '火',
+    '水',
+    '木',
+    '金',
+    '土',
+    '日'
+  ];
 
   /// Japanese month names
-  static const List<String> japaneseMonths = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  static const List<String> japaneseMonths = [
+    '1月',
+    '2月',
+    '3月',
+    '4月',
+    '5月',
+    '6月',
+    '7月',
+    '8月',
+    '9月',
+    '10月',
+    '11月',
+    '12月'
+  ];
 
   @override
   void initState() {
@@ -155,7 +176,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
     // Group events by time
     final Map<String, List<CalendarEvent>> eventsByTime = {};
     for (final event in events) {
-      final timeKey = '${event.startTime.hour}:${event.startTime.minute.toString().padLeft(2, '0')}';
+      final timeKey =
+          '${event.startTime.hour}:${event.startTime.minute.toString().padLeft(2, '0')}';
       eventsByTime[timeKey] = (eventsByTime[timeKey] ?? [])..add(event);
     }
 
@@ -186,7 +208,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
         );
       },
       child: CustomScrollView(
-        key: ValueKey('${selectedDate.day}-${selectedDate.month}-${selectedDate.year}'),
+        key: ValueKey(
+            '${selectedDate.day}-${selectedDate.month}-${selectedDate.year}'),
         physics: const BouncingScrollPhysics(),
         slivers: [
           // Header section
@@ -224,7 +247,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.red[300]?.withAlpha(40) ?? Colors.transparent,
+                                color: Colors.red[300]?.withAlpha(40) ??
+                                    Colors.transparent,
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
@@ -251,7 +275,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                             ),
                             const SizedBox(height: 6),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 4),
                               decoration: BoxDecoration(
                                 color: Colors.red[300]?.withAlpha(30),
                                 borderRadius: BorderRadius.circular(12),
@@ -294,7 +319,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                     );
                   },
                   child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 16.0, vertical: 8.0),
                     child: Card(
                       elevation: 6,
                       shadowColor: Colors.red[300]?.withAlpha(30),
@@ -328,7 +354,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                               child: Row(
                                 children: [
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(
                                         colors: [
@@ -339,7 +366,9 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                                       borderRadius: BorderRadius.circular(20),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.red[300]?.withAlpha(50) ?? Colors.transparent,
+                                          color:
+                                              Colors.red[300]?.withAlpha(50) ??
+                                                  Colors.transparent,
                                           blurRadius: 8,
                                           offset: const Offset(0, 2),
                                         ),
@@ -347,7 +376,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                                     ),
                                     child: Text(
                                       timeKey,
-                                      style: theme.textTheme.titleMedium?.copyWith(
+                                      style:
+                                          theme.textTheme.titleMedium?.copyWith(
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -357,7 +387,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                                   Expanded(
                                     child: Text(
                                       '${timeEvents.length} event${timeEvents.length == 1 ? '' : 's'}',
-                                      style: theme.textTheme.bodyMedium?.copyWith(
+                                      style:
+                                          theme.textTheme.bodyMedium?.copyWith(
                                         color: Colors.red[700],
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -377,8 +408,10 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                               child: Column(
                                 children: timeEvents
                                     .map((event) => Container(
-                                          margin: const EdgeInsets.only(bottom: 12),
-                                          child: _buildEventCard(context, event),
+                                          margin:
+                                              const EdgeInsets.only(bottom: 12),
+                                          child:
+                                              _buildEventCard(context, event),
                                         ))
                                     .toList(),
                               ),
@@ -404,7 +437,9 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
   Widget _buildEventCard(BuildContext context, CalendarEvent event) {
     final theme = Theme.of(context);
     final duration = event.endTime.difference(event.startTime);
-    final durationText = duration.inHours > 0 ? '${duration.inHours}h ${duration.inMinutes % 60}m' : '${duration.inMinutes}m';
+    final durationText = duration.inHours > 0
+        ? '${duration.inHours}h ${duration.inMinutes % 60}m'
+        : '${duration.inMinutes}m';
 
     return Hero(
       tag: 'event_${event.id ?? event.title}_${event.startTime}',
@@ -477,7 +512,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                             if (event.columnId != null) ...[
                               const SizedBox(width: 12),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
                                   color: event.color.withAlpha(40),
                                   borderRadius: BorderRadius.circular(16),
@@ -503,7 +539,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceVariant.withAlpha(40),
+                            color:
+                                theme.colorScheme.surfaceVariant.withAlpha(40),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
@@ -524,7 +561,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                               ),
                               const Spacer(),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
                                   color: event.color.withAlpha(30),
                                   borderRadius: BorderRadius.circular(8),
@@ -588,7 +626,15 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
     } else if (difference == -1) {
       return 'Yesterday\'s Schedule';
     } else {
-      final weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      final weekdays = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday'
+      ];
       final months = [
         'January',
         'February',
@@ -665,10 +711,11 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
               color: Colors.black87,
               fontWeight: FontWeight.bold,
             ),
-        modalTodayButtonTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Colors.black87,
-              fontWeight: FontWeight.w600,
-            ),
+        modalTodayButtonTextStyle:
+            Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w600,
+                ),
         calendarTitleStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Colors.black87,
               fontWeight: FontWeight.bold,
@@ -714,7 +761,8 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
           (id: 'meetings', title: 'Meetings'),
         ],
         columnLabelType: ColumnLabelType.dropdown,
-        loadingBuilder: (context) => Center(child: CircularProgressIndicator(color: Colors.pink[300])),
+        loadingBuilder: (context) =>
+            Center(child: CircularProgressIndicator(color: Colors.pink[300])),
         scrollController: scrollController,
         isLoading: _loading,
         loadingOverlayColor: Colors.black12,

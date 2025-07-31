@@ -63,7 +63,8 @@ import 'package:table_calendar/table_calendar.dart';
 class CalendarStyleUtils {
   /// Default padding for calendar cells.
   /// Used for spacing between date numbers and cell borders.
-  static const EdgeInsets defaultCellPadding = EdgeInsets.symmetric(horizontal: 1.5);
+  static const EdgeInsets defaultCellPadding =
+      EdgeInsets.symmetric(horizontal: 1.5);
 
   /// Default padding for event dots.
   /// Controls the vertical spacing of event indicators below date numbers.
@@ -71,7 +72,8 @@ class CalendarStyleUtils {
 
   /// Default padding for week number container.
   /// Used for spacing around the week number indicator.
-  static const EdgeInsets defaultWeekNumberPadding = EdgeInsets.symmetric(horizontal: 10, vertical: 4);
+  static const EdgeInsets defaultWeekNumberPadding =
+      EdgeInsets.symmetric(horizontal: 10, vertical: 4);
 
   /// Default padding for calendar.
   /// Controls the spacing around the entire calendar widget.
@@ -79,7 +81,8 @@ class CalendarStyleUtils {
 
   /// Default padding for calendar header.
   /// Used for spacing in the month/year display area.
-  static const EdgeInsets defaultHeaderPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 6);
+  static const EdgeInsets defaultHeaderPadding =
+      EdgeInsets.symmetric(horizontal: 16, vertical: 6);
 
   /// Default padding for chevron icons.
   /// Controls the touch target size for navigation buttons.
@@ -262,7 +265,8 @@ class CalendarStyleUtils {
           BoxDecoration(
             color: theme.colorScheme.primary.withAlpha(51),
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       selectedTextStyle: selectedTextStyle ??
           TextStyle(
@@ -273,7 +277,8 @@ class CalendarStyleUtils {
           BoxDecoration(
             color: theme.colorScheme.primary,
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       rangeStartTextStyle: rangeStartTextStyle ??
           TextStyle(
@@ -284,7 +289,8 @@ class CalendarStyleUtils {
           BoxDecoration(
             color: theme.colorScheme.primary,
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       rangeEndTextStyle: rangeEndTextStyle ??
           TextStyle(
@@ -293,16 +299,18 @@ class CalendarStyleUtils {
           ),
       rangeEndDecoration: rangeEndDecoration ??
           BoxDecoration(
-        color: theme.colorScheme.primary,
-        shape: cellShape,
-        borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
-      ),
+            color: theme.colorScheme.primary,
+            shape: cellShape,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+          ),
       withinRangeTextStyle: withinRangeTextStyle ?? theme.textTheme.bodyMedium!,
       withinRangeDecoration: withinRangeDecoration ??
           BoxDecoration(
             color: theme.colorScheme.primary.withAlpha(26),
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       outsideTextStyle: outsideTextStyle ??
           theme.textTheme.bodyMedium!.copyWith(
@@ -311,7 +319,8 @@ class CalendarStyleUtils {
       outsideDecoration: outsideDecoration ??
           BoxDecoration(
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       disabledTextStyle: disabledTextStyle ??
           theme.textTheme.bodyMedium!.copyWith(
@@ -320,7 +329,8 @@ class CalendarStyleUtils {
       disabledDecoration: disabledDecoration ??
           BoxDecoration(
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       holidayTextStyle: holidayTextStyle ??
           theme.textTheme.bodyMedium!.copyWith(
@@ -335,7 +345,8 @@ class CalendarStyleUtils {
               ),
             ),
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       weekendTextStyle: weekendTextStyle ??
           theme.textTheme.bodyMedium!.copyWith(
@@ -344,7 +355,8 @@ class CalendarStyleUtils {
       weekendDecoration: weekendDecoration ??
           BoxDecoration(
             shape: cellShape,
-            borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
           ),
       weekNumberTextStyle: weekNumberTextStyle ??
           theme.textTheme.bodySmall!.copyWith(
@@ -353,9 +365,10 @@ class CalendarStyleUtils {
       defaultTextStyle: defaultTextStyle ?? theme.textTheme.bodyMedium!,
       defaultDecoration: defaultDecoration ??
           BoxDecoration(
-        shape: cellShape,
-        borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
-      ),
+            shape: cellShape,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+          ),
       rowDecoration: rowDecoration ?? const BoxDecoration(),
       tableBorder: tableBorder ?? const TableBorder(),
       tablePadding: tablePadding ?? EdgeInsets.zero,
@@ -379,7 +392,8 @@ class CalendarStyleUtils {
   }) {
     return BoxDecoration(
       color: backgroundColor ?? theme.colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(borderRadius ?? defaultWeekNumberBorderRadius),
+      borderRadius:
+          BorderRadius.circular(borderRadius ?? defaultWeekNumberBorderRadius),
     );
   }
 

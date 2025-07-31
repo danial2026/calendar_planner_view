@@ -125,6 +125,7 @@ class CalendarEvent {
 
   @override
   int get hashCode {
-    return Object.hash(title, startTime, endTime, id, color, description, columnId);
+    return Object.hash(
+        title, startTime, endTime, id, color, description, columnId);
   }
 }

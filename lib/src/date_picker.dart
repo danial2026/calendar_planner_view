@@ -83,7 +83,8 @@ class FlexibleDatePicker extends HookWidget {
     this.weekNumberBackgroundColor,
     this.weekNumberTextColor,
     this.weekNumberBorderRadius = 16.0,
-    this.weekNumberPadding = const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    this.weekNumberPadding =
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
     this.weekNumberTextStyle,
     this.weekNumberContainerStyle,
     this.chevronIconColor,
@@ -334,7 +335,8 @@ class FlexibleDatePicker extends HookWidget {
     }, [calendarView]);
 
     // Constants for gesture control
-    const maxDragDistance = 150.0; // Maximum distance the calendar can be dragged
+    const maxDragDistance =
+        150.0; // Maximum distance the calendar can be dragged
     const dragThreshold = 80.0; // Distance required to trigger view change
     const dragDamping = 0.5; // Resistance applied to drag movement
 
@@ -344,7 +346,8 @@ class FlexibleDatePicker extends HookWidget {
     }
 
     // Event dots builder
-    Widget Function(BuildContext, DateTime, DateTime) eventDotsBuilder = (context, day, focusedDay) {
+    Widget Function(BuildContext, DateTime, DateTime) eventDotsBuilder =
+        (context, day, focusedDay) {
       final count = eventCountForDay(day);
       return EventUtils.buildEventDots(
         count: count,
@@ -418,7 +421,8 @@ class FlexibleDatePicker extends HookWidget {
         shape: cellShape,
         borderRadius: cellShape == BoxShape.rectangle ? cellBorderRadius : null,
       ),
-      rangeHighlightColor: rangeHighlightColor ?? theme.colorScheme.primary.withAlpha(26),
+      rangeHighlightColor:
+          rangeHighlightColor ?? theme.colorScheme.primary.withAlpha(26),
       rangeStartDecoration: BoxDecoration(
         color: rangeStartContainerColor ?? theme.colorScheme.primary,
         shape: cellShape,
@@ -439,20 +443,25 @@ class FlexibleDatePicker extends HookWidget {
         if (dragStartY.value != null) {
           final delta = dragStartY.value! - details.globalPosition.dy;
           // Allow both upward and downward drags based on current view
-          if ((calendarFormat.value == CalendarFormat.month && delta > 0) || (calendarFormat.value == CalendarFormat.week && delta < 0)) {
+          if ((calendarFormat.value == CalendarFormat.month && delta > 0) ||
+              (calendarFormat.value == CalendarFormat.week && delta < 0)) {
             // Apply damping and limit maximum drag distance
             final dampedDelta = delta * dragDamping;
-            dragDistance.value = delta > 0 ? dampedDelta.clamp(0, maxDragDistance) : dampedDelta.clamp(-maxDragDistance, 0);
+            dragDistance.value = delta > 0
+                ? dampedDelta.clamp(0, maxDragDistance)
+                : dampedDelta.clamp(-maxDragDistance, 0);
           }
         }
       },
       onVerticalDragEnd: (details) {
-        if (calendarFormat.value == CalendarFormat.month && dragDistance.value > dragThreshold) {
+        if (calendarFormat.value == CalendarFormat.month &&
+            dragDistance.value > dragThreshold) {
           // Switch to week view
           calendarFormat.value = CalendarFormat.week;
           onCalendarFormatChanged?.call(CalendarFormat.week);
           animationController.forward();
-        } else if (calendarFormat.value == CalendarFormat.week && dragDistance.value < -dragThreshold) {
+        } else if (calendarFormat.value == CalendarFormat.week &&
+            dragDistance.value < -dragThreshold) {
           // Switch to month view
           calendarFormat.value = CalendarFormat.month;
           onCalendarFormatChanged?.call(CalendarFormat.month);
@@ -468,7 +477,10 @@ class FlexibleDatePicker extends HookWidget {
         animation: animationController,
         builder: (context, child) {
           return Transform.translate(
-            offset: Offset(0, -dragDistance.value * 0.3), // Reduced movement multiplier for more control
+            offset: Offset(
+                0,
+                -dragDistance.value *
+                    0.3), // Reduced movement multiplier for more control
             child: Container(
               padding: calendarPadding,
               margin: calendarMargin,
@@ -482,15 +494,18 @@ class FlexibleDatePicker extends HookWidget {
                 shadowOffset: calendarShadowOffset,
               ),
               child: TableCalendar(
-                startingDayOfWeek: startingDayOfWeek ?? StartingDayOfWeek.monday,
+                startingDayOfWeek:
+                    startingDayOfWeek ?? StartingDayOfWeek.monday,
                 availableGestures: AvailableGestures.horizontalSwipe,
                 firstDay: minDate ?? DateTime(selectedDate.year - 1),
                 lastDay: maxDate ?? DateTime(selectedDate.year + 1),
                 focusedDay: selectedDate,
                 daysOfWeekHeight: 22.0,
-                selectedDayPredicate: (day) => CalendarDateUtils.isSameDay(selectedDate, day),
+                selectedDayPredicate: (day) =>
+                    CalendarDateUtils.isSameDay(selectedDate, day),
                 onDaySelected: (selectedDay, focusedDay) {
-                  onDateChanged(DateTime(selectedDay.year, selectedDay.month, selectedDay.day));
+                  onDateChanged(DateTime(
+                      selectedDay.year, selectedDay.month, selectedDay.day));
                 },
                 calendarFormat: calendarFormat.value,
                 availableCalendarFormats: availableCalendarFormats ??
@@ -501,12 +516,15 @@ class FlexibleDatePicker extends HookWidget {
                 headerStyle: headerStyle ?? defaultHeaderStyle,
                 calendarStyle: dayStyle ?? defaultCalendarStyle,
                 calendarBuilders: CalendarBuilders(
-                  markerBuilder: (context, day, events) => eventDotsBuilder(context, day, day),
+                  markerBuilder: (context, day, events) =>
+                      eventDotsBuilder(context, day, day),
                   headerTitleBuilder: (context, day) => Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        CalendarDateUtils.getMonthName(day, monthNames: monthNames).toUpperCase(),
+                        CalendarDateUtils.getMonthName(day,
+                                monthNames: monthNames)
+                            .toUpperCase(),
                         style: monthTitleStyle ??
                             theme.textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.bold,
@@ -530,7 +548,8 @@ class FlexibleDatePicker extends HookWidget {
                                 weekNumberStyle ??
                                 theme.textTheme.titleSmall?.copyWith(
                                   fontWeight: FontWeight.w600,
-                                  color: weekNumberTextColor ?? theme.colorScheme.onSurfaceVariant,
+                                  color: weekNumberTextColor ??
+                                      theme.colorScheme.onSurfaceVariant,
                                 ),
                           ),
                         ),
@@ -539,7 +558,8 @@ class FlexibleDatePicker extends HookWidget {
                   ),
                   dowBuilder: (context, day) => Center(
                     child: Text(
-                      CalendarDateUtils.getWeekdayName(day, weekdayNames: weekdayNames),
+                      CalendarDateUtils.getWeekdayName(day,
+                          weekdayNames: weekdayNames),
                       style: weekdayLabelStyle ??
                           theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.bold,

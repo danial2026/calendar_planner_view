@@ -90,7 +90,8 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
             if (event.columnId != null) ...[
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: event.color.withAlpha(30),
                   borderRadius: BorderRadius.circular(16),
@@ -162,7 +163,8 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
     }
 
     // Sort events by start time
-    final sortedEvents = List<CalendarEvent>.from(events)..sort((a, b) => a.startTime.compareTo(b.startTime));
+    final sortedEvents = List<CalendarEvent>.from(events)
+      ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
     return Column(
       children: [
@@ -217,7 +219,8 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
                     Text(
                       '${events.length} event${events.length == 1 ? '' : 's'} • List View',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onPrimaryContainer.withAlpha(180),
+                        color:
+                            theme.colorScheme.onPrimaryContainer.withAlpha(180),
                       ),
                     ),
                   ],
@@ -234,7 +237,9 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
             itemBuilder: (context, index) {
               final event = sortedEvents[index];
               final duration = event.endTime.difference(event.startTime);
-              final durationText = duration.inHours > 0 ? '${duration.inHours}h ${duration.inMinutes % 60}m' : '${duration.inMinutes}m';
+              final durationText = duration.inHours > 0
+                  ? '${duration.inHours}h ${duration.inMinutes % 60}m'
+                  : '${duration.inMinutes}m';
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
@@ -279,21 +284,25 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
                                     Expanded(
                                       child: Text(
                                         event.title,
-                                        style: theme.textTheme.titleMedium?.copyWith(
+                                        style: theme.textTheme.titleMedium
+                                            ?.copyWith(
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     ),
                                     if (event.columnId != null)
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
                                         decoration: BoxDecoration(
                                           color: event.color.withAlpha(30),
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
                                         ),
                                         child: Text(
                                           event.columnId!.toUpperCase(),
-                                          style: theme.textTheme.bodySmall?.copyWith(
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
                                             color: event.color,
                                             fontWeight: FontWeight.bold,
                                             fontSize: 10,
@@ -315,22 +324,28 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
                                     Text(
                                       '${event.startTime.hour}:${event.startTime.minute.toString().padLeft(2, '0')} - '
                                       '${event.endTime.hour}:${event.endTime.minute.toString().padLeft(2, '0')}',
-                                      style: theme.textTheme.bodyMedium?.copyWith(
+                                      style:
+                                          theme.textTheme.bodyMedium?.copyWith(
                                         fontWeight: FontWeight.w500,
-                                        color: theme.colorScheme.onSurfaceVariant,
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                     const Spacer(),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: theme.colorScheme.surfaceVariant.withAlpha(100),
+                                        color: theme.colorScheme.surfaceVariant
+                                            .withAlpha(100),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         durationText,
-                                        style: theme.textTheme.bodySmall?.copyWith(
-                                          color: theme.colorScheme.onSurfaceVariant,
+                                        style:
+                                            theme.textTheme.bodySmall?.copyWith(
+                                          color: theme
+                                              .colorScheme.onSurfaceVariant,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
@@ -377,8 +392,29 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
     } else if (difference == -1) {
       return 'Yesterday';
     } else {
-      final weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-      final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      final weekdays = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday'
+      ];
+      final months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
+      ];
       return '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}';
     }
   }

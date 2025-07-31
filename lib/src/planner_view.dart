@@ -134,9 +134,12 @@ class CalendarPlannerView extends HookWidget {
     ),
     this.dropdownAllLabel = 'All Columns',
     this.dropdownBorderRadius = 12.0,
-    this.dropdownMenuBorderRadius = const BorderRadius.all(Radius.circular(12.0)),
-    this.dropdownPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    this.dropdownContentPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    this.dropdownMenuBorderRadius =
+        const BorderRadius.all(Radius.circular(12.0)),
+    this.dropdownPadding =
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    this.dropdownContentPadding =
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     this.dropdownIcon,
     this.dropdownColor,
     this.dropdownTextStyle,
@@ -167,8 +170,10 @@ class CalendarPlannerView extends HookWidget {
     this.modalShadowBlurRadius = 12.0,
     this.modalShadowOffset = const Offset(0, 4),
     this.modalMaxWidth = 400.0,
-    this.modalPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    this.modalHeaderPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    this.modalPadding =
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    this.modalHeaderPadding =
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
     this.modalShowCloseButton = true,
     this.modalCloseButtonStyle,
     this.modalTodayButtonStyle,
@@ -190,7 +195,8 @@ class CalendarPlannerView extends HookWidget {
     this.weekNumberBackgroundColor,
     this.weekNumberTextColor,
     this.weekNumberBorderRadius = 16.0,
-    this.weekNumberPadding = const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    this.weekNumberPadding =
+        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
     this.weekNumberTextStyle,
     this.weekNumberContainerStyle,
     this.chevronIconColor,
@@ -734,7 +740,8 @@ class CalendarPlannerView extends HookWidget {
   /// Completely replaces the entire timeline view (including time labels and scroll container)
   /// with a custom widget. Receives filtered events for the selected date.
   /// Parameters: context, events for selected date, selected date
-  final Widget Function(BuildContext, List<CalendarEvent>, DateTime)? listBuilder;
+  final Widget Function(BuildContext, List<CalendarEvent>, DateTime)?
+      listBuilder;
 
   /// Whether to show list view instead of timeline view
   /// When true, uses listBuilder if provided, otherwise shows a default list
@@ -742,7 +749,8 @@ class CalendarPlannerView extends HookWidget {
   final bool showListView;
 
   String _formattedDate(DateTime date) {
-    return CalendarDateUtils.formatDate(date, format: dateFormat, locale: locale);
+    return CalendarDateUtils.formatDate(date,
+        format: dateFormat, locale: locale);
   }
 
   Widget _buildContent(
@@ -765,7 +773,8 @@ class CalendarPlannerView extends HookWidget {
       children: [
         // Main calendar title and toggle in a row
         Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
+          padding:
+              const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
           child: Row(
             children: [
               Expanded(
@@ -781,7 +790,9 @@ class CalendarPlannerView extends HookWidget {
               ),
               const SizedBox(width: 8),
               IconButton(
-                icon: calendarDatePickerButtonsWidget ?? Icon(Icons.calendar_today, color: modalIconColor ?? theme.colorScheme.onSurface),
+                icon: calendarDatePickerButtonsWidget ??
+                    Icon(Icons.calendar_today,
+                        color: modalIconColor ?? theme.colorScheme.onSurface),
                 onPressed: () {
                   showDialog(
                     context: context,
@@ -790,7 +801,8 @@ class CalendarPlannerView extends HookWidget {
                     builder: (context) => Dialog(
                       backgroundColor: Colors.transparent,
                       elevation: 0,
-                      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                      insetPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 24),
                       child: TweenAnimationBuilder<double>(
                         duration: const Duration(milliseconds: 200),
                         curve: Curves.easeOutCubic,
@@ -806,10 +818,12 @@ class CalendarPlannerView extends HookWidget {
                         },
                         child: Container(
                           constraints: BoxConstraints(maxWidth: modalMaxWidth),
-                          decoration: CalendarStyleUtils.getDefaultCalendarDecoration(
+                          decoration:
+                              CalendarStyleUtils.getDefaultCalendarDecoration(
                             theme,
                             backgroundColor: modalBackgroundColor,
-                            borderRadius: BorderRadius.circular(modalBorderRadius),
+                            borderRadius:
+                                BorderRadius.circular(modalBorderRadius),
                             shadowColor: modalShadowColor,
                             shadowBlurRadius: modalShadowBlurRadius,
                             shadowOffset: modalShadowOffset,
@@ -820,11 +834,14 @@ class CalendarPlannerView extends HookWidget {
                               // Header with gradient background
                               Container(
                                 decoration: BoxDecoration(
-                                  color: modalHeaderGradient == null ? modalHeaderColor : null,
+                                  color: modalHeaderGradient == null
+                                      ? modalHeaderColor
+                                      : null,
                                   gradient: modalHeaderGradient,
                                   borderRadius: BorderRadius.only(
                                     topLeft: Radius.circular(modalBorderRadius),
-                                    topRight: Radius.circular(modalBorderRadius),
+                                    topRight:
+                                        Radius.circular(modalBorderRadius),
                                   ),
                                 ),
                                 child: Padding(
@@ -833,16 +850,19 @@ class CalendarPlannerView extends HookWidget {
                                     children: [
                                       Icon(
                                         Icons.calendar_month,
-                                        color: modalIconColor ?? theme.colorScheme.onSurface,
+                                        color: modalIconColor ??
+                                            theme.colorScheme.onSurface,
                                         size: 20,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
                                         modalTitle,
                                         style: modalTitleStyle ??
-                                            theme.textTheme.titleLarge?.copyWith(
+                                            theme.textTheme.titleLarge
+                                                ?.copyWith(
                                               fontWeight: FontWeight.bold,
-                                              color: theme.colorScheme.onSurface,
+                                              color:
+                                                  theme.colorScheme.onSurface,
                                             ),
                                       ),
                                       const Spacer(),
@@ -853,22 +873,30 @@ class CalendarPlannerView extends HookWidget {
                                         },
                                         style: modalTodayButtonStyle ??
                                             TextButton.styleFrom(
-                                              foregroundColor: theme.colorScheme.onSurface,
-                                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                              foregroundColor:
+                                                  theme.colorScheme.onSurface,
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 12,
+                                                      vertical: 8),
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(8),
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
                                               ),
                                             ),
                                         icon: Icon(
                                           Icons.today,
                                           size: 16,
-                                          color: modalIconColor ?? theme.colorScheme.onSurface,
+                                          color: modalIconColor ??
+                                              theme.colorScheme.onSurface,
                                         ),
                                         label: Text(
                                           todayLabel,
                                           style: modalTodayButtonTextStyle ??
-                                              theme.textTheme.labelLarge?.copyWith(
-                                                color: theme.colorScheme.primary,
+                                              theme.textTheme.labelLarge
+                                                  ?.copyWith(
+                                                color:
+                                                    theme.colorScheme.primary,
                                                 fontWeight: FontWeight.w600,
                                               ),
                                         ),
@@ -877,14 +905,19 @@ class CalendarPlannerView extends HookWidget {
                                       if (modalShowCloseButton)
                                         IconButton(
                                           icon: const Icon(Icons.close),
-                                          onPressed: () => Navigator.pop(context),
+                                          onPressed: () =>
+                                              Navigator.pop(context),
                                           style: modalCloseButtonStyle ??
                                               IconButton.styleFrom(
-                                                foregroundColor: theme.colorScheme.onSurface.withAlpha(153),
+                                                foregroundColor: theme
+                                                    .colorScheme.onSurface
+                                                    .withAlpha(153),
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(8),
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
                                                 ),
-                                                padding: const EdgeInsets.all(8),
+                                                padding:
+                                                    const EdgeInsets.all(8),
                                               ),
                                         ),
                                     ],
@@ -902,7 +935,8 @@ class CalendarPlannerView extends HookWidget {
                                     onDateChanged?.call(date);
                                     Navigator.pop(context);
                                   },
-                                  availableCalendarFormats: availableCalendarFormats,
+                                  availableCalendarFormats:
+                                      availableCalendarFormats,
                                   displayMode: DatePickerDisplayMode.inline,
                                   calendarView: CalendarFormat.month,
                                   dayStyle: datePickerStyle,
@@ -922,23 +956,28 @@ class CalendarPlannerView extends HookWidget {
                                   monthLabelText: monthLabelText,
                                   weekLabelText: weekLabelText,
                                   todayLabel: todayLabel,
-                                  weekNumberBackgroundColor: weekNumberBackgroundColor,
+                                  weekNumberBackgroundColor:
+                                      weekNumberBackgroundColor,
                                   weekNumberTextColor: weekNumberTextColor,
-                                  weekNumberBorderRadius: weekNumberBorderRadius,
+                                  weekNumberBorderRadius:
+                                      weekNumberBorderRadius,
                                   weekNumberPadding: weekNumberPadding,
                                   weekNumberTextStyle: weekNumberTextStyle,
-                                  weekNumberContainerStyle: weekNumberContainerStyle,
+                                  weekNumberContainerStyle:
+                                      weekNumberContainerStyle,
                                   chevronIconColor: chevronIconColor,
                                   chevronIconSize: chevronIconSize,
                                   chevronIconPadding: chevronIconPadding,
                                   chevronIconStyle: chevronIconStyle,
                                   calendarPadding: calendarPadding,
                                   calendarMargin: calendarMargin,
-                                  calendarBackgroundColor: calendarBackgroundColor,
+                                  calendarBackgroundColor:
+                                      calendarBackgroundColor,
                                   calendarBorderRadius: calendarBorderRadius,
                                   calendarBorder: calendarBorder,
                                   calendarShadowColor: calendarShadowColor,
-                                  calendarShadowBlurRadius: calendarShadowBlurRadius,
+                                  calendarShadowBlurRadius:
+                                      calendarShadowBlurRadius,
                                   calendarShadowOffset: calendarShadowOffset,
                                   minDate: minDate,
                                   maxDate: maxDate,
@@ -954,15 +993,21 @@ class CalendarPlannerView extends HookWidget {
                                   showWeekNumbers: showWeekNumbers,
                                   highlightCurrentMonth: highlightCurrentMonth,
                                   todayContainerColor: todayContainerColor,
-                                  selectedContainerColor: selectedContainerColor,
+                                  selectedContainerColor:
+                                      selectedContainerColor,
                                   weekendContainerColor: weekendContainerColor,
                                   holidayContainerColor: holidayContainerColor,
-                                  currentMonthContainerColor: currentMonthContainerColor,
-                                  outsideMonthContainerColor: outsideMonthContainerColor,
-                                  disabledContainerColor: disabledContainerColor,
+                                  currentMonthContainerColor:
+                                      currentMonthContainerColor,
+                                  outsideMonthContainerColor:
+                                      outsideMonthContainerColor,
+                                  disabledContainerColor:
+                                      disabledContainerColor,
                                   rangeHighlightColor: rangeHighlightColor,
-                                  rangeStartContainerColor: rangeStartContainerColor,
-                                  rangeEndContainerColor: rangeEndContainerColor,
+                                  rangeStartContainerColor:
+                                      rangeStartContainerColor,
+                                  rangeEndContainerColor:
+                                      rangeEndContainerColor,
                                 ),
                               ),
                             ],
@@ -979,21 +1024,31 @@ class CalendarPlannerView extends HookWidget {
                 Flexible(
                   child: toggleButtonsWidget ??
                       ToggleButtons(
-                        isSelected: [viewType.value == CalendarViewType.month, viewType.value == CalendarViewType.week],
+                        isSelected: [
+                          viewType.value == CalendarViewType.month,
+                          viewType.value == CalendarViewType.week
+                        ],
                         onPressed: (index) {
-                          viewType.value = index == 0 ? CalendarViewType.month : CalendarViewType.week;
+                          viewType.value = index == 0
+                              ? CalendarViewType.month
+                              : CalendarViewType.week;
                         },
                         borderRadius: BorderRadius.circular(8),
-                        color: toggleColor ?? theme.colorScheme.onSurface.withAlpha(51),
-                        selectedColor: toggleColor ?? theme.colorScheme.onSurface,
-                        fillColor: toggleColorBackground ?? theme.colorScheme.surfaceContainerHighest,
+                        color: toggleColor ??
+                            theme.colorScheme.onSurface.withAlpha(51),
+                        selectedColor:
+                            toggleColor ?? theme.colorScheme.onSurface,
+                        fillColor: toggleColorBackground ??
+                            theme.colorScheme.surfaceContainerHighest,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 8.0),
                             child: Text(monthLabelText),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 8.0),
                             child: Text(weekLabelText),
                           ),
                         ],
@@ -1012,7 +1067,9 @@ class CalendarPlannerView extends HookWidget {
             },
             availableCalendarFormats: availableCalendarFormats,
             displayMode: DatePickerDisplayMode.inline,
-            calendarView: viewType.value == CalendarViewType.month ? CalendarFormat.month : CalendarFormat.week,
+            calendarView: viewType.value == CalendarViewType.month
+                ? CalendarFormat.month
+                : CalendarFormat.week,
             dayStyle: datePickerStyle,
             monthTitleStyle: monthTitleStyle,
             weekdayLabelStyle: weekdayLabelStyle,
@@ -1031,7 +1088,9 @@ class CalendarPlannerView extends HookWidget {
             weekLabelText: weekLabelText,
             todayLabel: todayLabel,
             onCalendarFormatChanged: (format) {
-              viewType.value = format == CalendarFormat.month ? CalendarViewType.month : CalendarViewType.week;
+              viewType.value = format == CalendarFormat.month
+                  ? CalendarViewType.month
+                  : CalendarViewType.week;
             },
             weekNumberBackgroundColor: weekNumberBackgroundColor,
             weekNumberTextColor: weekNumberTextColor,
@@ -1101,7 +1160,9 @@ class CalendarPlannerView extends HookWidget {
             weekLabelText: weekLabelText,
             todayLabel: todayLabel,
             onCalendarFormatChanged: (format) {
-              viewType.value = format == CalendarFormat.month ? CalendarViewType.month : CalendarViewType.week;
+              viewType.value = format == CalendarFormat.month
+                  ? CalendarViewType.month
+                  : CalendarViewType.week;
             },
             weekNumberBackgroundColor: weekNumberBackgroundColor,
             weekNumberTextColor: weekNumberTextColor,
@@ -1147,7 +1208,8 @@ class CalendarPlannerView extends HookWidget {
           ),
         if (showDayTitle)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Text(
               isToday
                   ? todayLabel
@@ -1172,7 +1234,9 @@ class CalendarPlannerView extends HookWidget {
         // Column titles
         if (!showListView &&
             columns.isNotEmpty &&
-            (columnLabelType == ColumnLabelType.columnHeaders || (showColumnHeadersInDropdownAllOption && selectedColumnId.value == 'all')))
+            (columnLabelType == ColumnLabelType.columnHeaders ||
+                (showColumnHeadersInDropdownAllOption &&
+                    selectedColumnId.value == 'all')))
           Row(
             children: [
               SizedBox(width: timeLabelWidth),
@@ -1192,7 +1256,9 @@ class CalendarPlannerView extends HookWidget {
                     columns.length,
                     (index) {
                       final column = columns[index];
-                      final columnWidth = (MediaQuery.of(context).size.width - timeLabelWidth) / columns.length;
+                      final columnWidth =
+                          (MediaQuery.of(context).size.width - timeLabelWidth) /
+                              columns.length;
                       return SizedBox(
                         width: columnWidth,
                         child: Padding(
@@ -1222,7 +1288,8 @@ class CalendarPlannerView extends HookWidget {
               ? SingleChildScrollView(
                   controller: scrollController,
                   child: SizedBox(
-                    height: (endHour - startHour) * hourRowHeight, // duration of hours * height of each hour
+                    height: (endHour - startHour) *
+                        hourRowHeight, // duration of hours * height of each hour
                     child: Row(
                       children: [
                         SizedBox(
@@ -1245,8 +1312,10 @@ class CalendarPlannerView extends HookWidget {
                             eventBuilder: eventBuilder,
                             scrollController: scrollController,
                             selectedDate: selectedDate.value,
-                            columns: (columnLabelType == ColumnLabelType.columnHeaders ||
-                                    (showColumnHeadersInDropdownAllOption && selectedColumnId.value == 'all'))
+                            columns: (columnLabelType ==
+                                        ColumnLabelType.columnHeaders ||
+                                    (showColumnHeadersInDropdownAllOption &&
+                                        selectedColumnId.value == 'all'))
                                 ? columns
                                 : [],
                             titleTextStyle: titleTextStyle,
@@ -1261,14 +1330,16 @@ class CalendarPlannerView extends HookWidget {
                 )
               : (listBuilder != null
                   ? listBuilder!(context, filteredEvents, selectedDate.value)
-                  : _buildDefaultListView(context, filteredEvents, selectedDate.value)),
+                  : _buildDefaultListView(
+                      context, filteredEvents, selectedDate.value)),
         ),
       ],
     );
   }
 
   /// Default list view when no listBuilder is provided
-  Widget _buildDefaultListView(BuildContext context, List<CalendarEvent> events, DateTime selectedDate) {
+  Widget _buildDefaultListView(
+      BuildContext context, List<CalendarEvent> events, DateTime selectedDate) {
     final theme = Theme.of(context);
 
     if (events.isEmpty) {
@@ -1293,7 +1364,8 @@ class CalendarPlannerView extends HookWidget {
       );
     }
 
-    final sortedEvents = List<CalendarEvent>.from(events)..sort((a, b) => a.startTime.compareTo(b.startTime));
+    final sortedEvents = List<CalendarEvent>.from(events)
+      ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -1341,7 +1413,8 @@ class CalendarPlannerView extends HookWidget {
       ),
     );
     return Padding(
-      padding: dropdownPadding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: dropdownPadding ??
+          const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: dropdownLabel,
@@ -1397,21 +1470,24 @@ class CalendarPlannerView extends HookWidget {
     final now = DateTime.now();
     final midnightToday = CalendarDateUtils.getMidnight(now);
     final midnightSelected = CalendarDateUtils.getMidnight(selectedDate.value);
-    final dayDifference = CalendarDateUtils.getDayDifference(midnightToday, midnightSelected);
+    final dayDifference =
+        CalendarDateUtils.getDayDifference(midnightToday, midnightSelected);
 
     final isToday = dayDifference == 0;
     final isTomorrow = dayDifference == 1;
     final isYesterday = dayDifference == -1;
 
     // State for selected column in dropdown
-    final selectedColumnId = useState<String?>(columns.isNotEmpty ? 'all' : null);
+    final selectedColumnId =
+        useState<String?>(columns.isNotEmpty ? 'all' : null);
 
     // Filter events for the selected date
     final filteredEvents = useMemoized(() {
       var result = EventUtils.filterEventsForDate(selectedDate.value, events);
       if (columns.isNotEmpty) {
         if (selectedColumnId.value != 'all') {
-          result = EventUtils.filterEventsForColumn(selectedColumnId.value ?? columns.first.id, result);
+          result = EventUtils.filterEventsForColumn(
+              selectedColumnId.value ?? columns.first.id, result);
         }
       }
       return result;

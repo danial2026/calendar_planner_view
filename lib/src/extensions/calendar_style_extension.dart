@@ -73,7 +73,8 @@ extension CalendarStyleExtension on CalendarStyle {
       rangeEndTextStyle: rangeEndTextStyle ?? this.rangeEndTextStyle,
       rangeEndDecoration: rangeEndDecoration ?? this.rangeEndDecoration,
       withinRangeTextStyle: withinRangeTextStyle ?? this.withinRangeTextStyle,
-      withinRangeDecoration: withinRangeDecoration ?? this.withinRangeDecoration,
+      withinRangeDecoration:
+          withinRangeDecoration ?? this.withinRangeDecoration,
       outsideTextStyle: outsideTextStyle ?? this.outsideTextStyle,
       outsideDecoration: outsideDecoration ?? this.outsideDecoration,
       disabledTextStyle: disabledTextStyle ?? this.disabledTextStyle,

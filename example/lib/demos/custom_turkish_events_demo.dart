@@ -17,7 +17,8 @@ class CustomTurkishEventsDemo extends StatefulWidget {
   const CustomTurkishEventsDemo({super.key});
 
   @override
-  State<CustomTurkishEventsDemo> createState() => _CustomTurkishEventsDemoState();
+  State<CustomTurkishEventsDemo> createState() =>
+      _CustomTurkishEventsDemoState();
 }
 
 class _CustomTurkishEventsDemoState extends State<CustomTurkishEventsDemo> {
@@ -171,7 +172,15 @@ class _CustomTurkishEventsDemoState extends State<CustomTurkishEventsDemo> {
   bool _loading = true;
 
   /// Turkish weekday abbreviations (Pazartesi -> Pzt)
-  static const List<String> turkishWeekdays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  static const List<String> turkishWeekdays = [
+    'Pzt',
+    'Sal',
+    'Çar',
+    'Per',
+    'Cum',
+    'Cmt',
+    'Paz'
+  ];
 
   /// Full Turkish month names (Ocak = January)
   static const List<String> turkishMonths = [
@@ -244,10 +253,11 @@ class _CustomTurkishEventsDemoState extends State<CustomTurkishEventsDemo> {
               color: Colors.deepPurple,
               fontWeight: FontWeight.bold,
             ),
-        modalTodayButtonTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Colors.deepPurple[300],
-              fontWeight: FontWeight.w600,
-            ),
+        modalTodayButtonTextStyle:
+            Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.deepPurple[300],
+                  fontWeight: FontWeight.w600,
+                ),
         calendarTitleStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: Colors.deepPurple,
               fontWeight: FontWeight.w800,
@@ -290,14 +300,16 @@ class _CustomTurkishEventsDemoState extends State<CustomTurkishEventsDemo> {
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: Colors.deepPurple.withAlpha(30)),
         ),
-        dropdownPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        dropdownPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         columns: const [
           (id: 'work', title: 'İş'),
           (id: 'personal', title: 'Kişisel'),
           (id: 'meetings', title: 'Toplantılar'),
         ],
         columnLabelType: ColumnLabelType.dropdown,
-        loadingBuilder: (context) => Center(child: CircularProgressIndicator(color: Colors.deepPurple[300])),
+        loadingBuilder: (context) => Center(
+            child: CircularProgressIndicator(color: Colors.deepPurple[300])),
         scrollController: scrollController,
         isLoading: _loading,
         loadingOverlayColor: Colors.black12,

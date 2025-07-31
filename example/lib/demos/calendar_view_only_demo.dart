@@ -90,7 +90,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
             if (event.columnId != null) ...[
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: event.color.withAlpha(30),
                   borderRadius: BorderRadius.circular(16),
@@ -162,7 +163,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
     }
 
     // Sort events by start time
-    final sortedEvents = List<CalendarEvent>.from(events)..sort((a, b) => a.startTime.compareTo(b.startTime));
+    final sortedEvents = List<CalendarEvent>.from(events)
+      ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
@@ -232,7 +234,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                             ),
                             const SizedBox(height: 6),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 4),
                               decoration: BoxDecoration(
                                 color: theme.colorScheme.primary.withAlpha(20),
                                 borderRadius: BorderRadius.circular(12),
@@ -295,7 +298,9 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
   Widget _buildEventCard(BuildContext context, CalendarEvent event) {
     final theme = Theme.of(context);
     final duration = event.endTime.difference(event.startTime);
-    final durationText = duration.inHours > 0 ? '${duration.inHours}h ${duration.inMinutes % 60}m' : '${duration.inMinutes}m';
+    final durationText = duration.inHours > 0
+        ? '${duration.inHours}h ${duration.inMinutes % 60}m'
+        : '${duration.inMinutes}m';
 
     return Hero(
       tag: 'event_${event.id ?? event.title}_${event.startTime}',
@@ -368,7 +373,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                             if (event.columnId != null) ...[
                               const SizedBox(width: 12),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
                                   color: event.color.withAlpha(40),
                                   borderRadius: BorderRadius.circular(16),
@@ -394,7 +400,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceVariant.withAlpha(50),
+                            color:
+                                theme.colorScheme.surfaceVariant.withAlpha(50),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -415,7 +422,8 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                               ),
                               const Spacer(),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
                                   color: event.color.withAlpha(30),
                                   borderRadius: BorderRadius.circular(10),
@@ -492,7 +500,15 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
     } else if (difference == -1) {
       return 'Yesterday';
     } else {
-      final weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      final weekdays = [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday'
+      ];
       final months = [
         'January',
         'February',

@@ -89,13 +89,15 @@ class TimeLabels extends StatelessWidget {
 
   /// Builds time labels showing only hour markers
   /// Supports international time formats through customTimeLabelBuilder
-  List<Widget> _buildHourOnlyLabels(DateTime now, double hourHeight, ThemeData theme) {
+  List<Widget> _buildHourOnlyLabels(
+      DateTime now, double hourHeight, ThemeData theme) {
     return List.generate(
       endHour - startHour,
       (index) {
         final hour = startHour + index;
         final time = DateTime(now.year, now.month, now.day, hour);
-        final isCurrentHour = highlightCurrentHour && now.hour == hour && now.day == time.day;
+        final isCurrentHour =
+            highlightCurrentHour && now.hour == hour && now.day == time.day;
 
         return Positioned(
           top: index * hourHeight,
@@ -108,9 +110,12 @@ class TimeLabels extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  customTimeLabelBuilder?.call(time) ?? '${time.hour.toString().padLeft(2, '0')}:00',
+                  customTimeLabelBuilder?.call(time) ??
+                      '${time.hour.toString().padLeft(2, '0')}:00',
                   style: (style ?? theme.textTheme.bodySmall)?.copyWith(
-                    color: isCurrentHour ? theme.colorScheme.primary : theme.colorScheme.onSurface.withAlpha(100),
+                    color: isCurrentHour
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurface.withAlpha(100),
                     fontWeight: isCurrentHour ? FontWeight.bold : null,
                   ),
                 ),
@@ -124,7 +129,8 @@ class TimeLabels extends StatelessWidget {
 
   /// Builds time labels showing both hour and half-hour markers
   /// Supports international time formats through customTimeLabelBuilder
-  List<Widget> _buildHourAndHalfLabels(DateTime now, double hourHeight, ThemeData theme) {
+  List<Widget> _buildHourAndHalfLabels(
+      DateTime now, double hourHeight, ThemeData theme) {
     final labels = <Widget>[];
     final halfHourHeight = hourHeight / 2;
 
@@ -133,8 +139,14 @@ class TimeLabels extends StatelessWidget {
       final hourTime = DateTime(now.year, now.month, now.day, hour);
       final halfHourTime = DateTime(now.year, now.month, now.day, hour, 30);
 
-      final isCurrentHour = highlightCurrentHour && now.hour == hour && now.minute < 30 && now.day == hourTime.day;
-      final isCurrentHalfHour = highlightCurrentHour && now.hour == hour && now.minute >= 30 && now.day == halfHourTime.day;
+      final isCurrentHour = highlightCurrentHour &&
+          now.hour == hour &&
+          now.minute < 30 &&
+          now.day == hourTime.day;
+      final isCurrentHalfHour = highlightCurrentHour &&
+          now.hour == hour &&
+          now.minute >= 30 &&
+          now.day == halfHourTime.day;
 
       // Hour label
       labels.add(
@@ -148,9 +160,12 @@ class TimeLabels extends StatelessWidget {
             child: Align(
               alignment: Alignment.topLeft,
               child: Text(
-                customTimeLabelBuilder?.call(hourTime) ?? '${hourTime.hour.toString().padLeft(2, '0')}:00',
+                customTimeLabelBuilder?.call(hourTime) ??
+                    '${hourTime.hour.toString().padLeft(2, '0')}:00',
                 style: (style ?? theme.textTheme.bodySmall)?.copyWith(
-                  color: isCurrentHour ? theme.colorScheme.primary : theme.colorScheme.onSurface.withAlpha(60),
+                  color: isCurrentHour
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurface.withAlpha(60),
                   fontWeight: isCurrentHour ? FontWeight.bold : null,
                 ),
               ),
@@ -171,9 +186,12 @@ class TimeLabels extends StatelessWidget {
             child: Align(
               alignment: Alignment.topLeft,
               child: Text(
-                customTimeLabelBuilder?.call(halfHourTime) ?? '${halfHourTime.hour.toString().padLeft(2, '0')}:30',
+                customTimeLabelBuilder?.call(halfHourTime) ??
+                    '${halfHourTime.hour.toString().padLeft(2, '0')}:30',
                 style: (style ?? theme.textTheme.bodySmall)?.copyWith(
-                  color: isCurrentHalfHour ? theme.colorScheme.primary : theme.colorScheme.onSurface.withAlpha(70),
+                  color: isCurrentHalfHour
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurface.withAlpha(70),
                   fontWeight: isCurrentHalfHour ? FontWeight.bold : null,
                 ),
               ),

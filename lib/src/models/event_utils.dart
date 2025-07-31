@@ -35,7 +35,9 @@ class EventUtils {
   /// Events are considered to occur on a day if their start time
   /// falls on that day.
   static int countEventsForDay(DateTime day, List<CalendarEvent> events) {
-    return events.where((event) => CalendarDateUtils.isSameDay(event.startTime, day)).length;
+    return events
+        .where((event) => CalendarDateUtils.isSameDay(event.startTime, day))
+        .length;
   }
 
   /// Build event dots widget.
@@ -54,7 +56,8 @@ class EventUtils {
   }) {
     if (count == 0) return const SizedBox.shrink();
     final dotCount = count > 4 ? 4 : count;
-    final boxShape = shape == EventDotShape.circle ? BoxShape.circle : BoxShape.rectangle;
+    final boxShape =
+        shape == EventDotShape.circle ? BoxShape.circle : BoxShape.rectangle;
 
     return Padding(
       padding: const EdgeInsets.only(top: 36.0),
@@ -69,7 +72,9 @@ class EventUtils {
             decoration: BoxDecoration(
               color: color,
               shape: boxShape,
-              borderRadius: shape == EventDotShape.diamond ? BorderRadius.circular(dotSize / 2) : null,
+              borderRadius: shape == EventDotShape.diamond
+                  ? BorderRadius.circular(dotSize / 2)
+                  : null,
             ),
             transform: shape == EventDotShape.diamond
                 ? Matrix4.rotationZ(0.785398) // 45 degrees in radians
@@ -85,8 +90,11 @@ class EventUtils {
   /// Returns a list of events that occur on the specified date.
   /// Events are considered to occur on a date if their start time
   /// falls on that date.
-  static List<CalendarEvent> filterEventsForDate(DateTime date, List<CalendarEvent> events) {
-    return events.where((event) => CalendarDateUtils.isSameDay(event.startTime, date)).toList();
+  static List<CalendarEvent> filterEventsForDate(
+      DateTime date, List<CalendarEvent> events) {
+    return events
+        .where((event) => CalendarDateUtils.isSameDay(event.startTime, date))
+        .toList();
   }
 
   /// Check if an event overlaps with any other events.
@@ -95,10 +103,12 @@ class EventUtils {
   /// event in the list. An event is considered to overlap if:
   /// - It starts before another event ends AND
   /// - It ends after another event starts
-  static bool doesEventOverlap(CalendarEvent event, List<CalendarEvent> events) {
+  static bool doesEventOverlap(
+      CalendarEvent event, List<CalendarEvent> events) {
     return events.any((otherEvent) {
       if (event == otherEvent) return false;
-      return event.startTime.isBefore(otherEvent.endTime) && event.endTime.isAfter(otherEvent.startTime);
+      return event.startTime.isBefore(otherEvent.endTime) &&
+          event.endTime.isAfter(otherEvent.startTime);
     });
   }
 
@@ -107,10 +117,12 @@ class EventUtils {
   /// Returns a list of events that overlap with the specified event.
   /// The returned list excludes the event itself and includes all
   /// events that share any time with the specified event.
-  static List<CalendarEvent> getOverlappingEvents(CalendarEvent event, List<CalendarEvent> events) {
+  static List<CalendarEvent> getOverlappingEvents(
+      CalendarEvent event, List<CalendarEvent> events) {
     return events.where((otherEvent) {
       if (event == otherEvent) return false;
-      return event.startTime.isBefore(otherEvent.endTime) && event.endTime.isAfter(otherEvent.startTime);
+      return event.startTime.isBefore(otherEvent.endTime) &&
+          event.endTime.isAfter(otherEvent.startTime);
     }).toList();
   }
 
@@ -153,7 +165,8 @@ class EventUtils {
   ///
   /// Returns a list of events that belong to the specified column.
   /// The events are filtered based on the column's id.
-  static List<CalendarEvent> filterEventsForColumn(String columnId, List<CalendarEvent> events) {
+  static List<CalendarEvent> filterEventsForColumn(
+      String columnId, List<CalendarEvent> events) {
     return events.where((event) => event.columnId == columnId).toList();
   }
 }

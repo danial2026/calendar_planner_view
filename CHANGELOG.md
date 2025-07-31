@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+* Added more screenshots to the documentation for better visual reference
+* Updated README with improved instructions and additional usage examples
+* Improved spacing and formatting in documentation for clarity
+
 ## 0.3.0
 
 * Added `listBuilder` parameter for complete customization of event display

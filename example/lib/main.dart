@@ -101,7 +101,8 @@ class HomePage extends StatelessWidget {
     final theme = Theme.of(context);
     final width = MediaQuery.of(context).size.width;
 
-    final listView = MediaQuery.of(context).size.width > 760 || MediaQuery.of(context).size.width < 470;
+    final listView = MediaQuery.of(context).size.width > 760 ||
+        MediaQuery.of(context).size.width < 470;
 
     if (width < 320) {
       return Scaffold(
@@ -240,13 +241,15 @@ class HomePage extends StatelessWidget {
                     Row(
                       children: [
                         FilledButton.icon(
-                          onPressed: () => _launchUrl('https://pub.dev/packages/calendar_planner_view'),
+                          onPressed: () => _launchUrl(
+                              'https://pub.dev/packages/calendar_planner_view'),
                           icon: const Icon(Icons.public),
                           label: const Text('pub.dev'),
                         ),
                         const SizedBox(width: 8),
                         FilledButton.icon(
-                          onPressed: () => _launchUrl('https://github.com/danial2026/calendar_planner_view'),
+                          onPressed: () => _launchUrl(
+                              'https://github.com/danial2026/calendar_planner_view'),
                           icon: const Icon(Icons.code),
                           label: const Text('GitHub'),
                         ),
@@ -270,7 +273,8 @@ class HomePage extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: demos.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 16),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 16),
                     itemBuilder: (context, index) {
                       final demo = demos[index];
                       return _DemoCard(
@@ -295,11 +299,13 @@ class HomePage extends StatelessWidget {
                     children: [
                       _DemoCard(
                         title: 'View Toggle Demo',
-                        description: 'Switch between timeline and list view modes',
+                        description:
+                            'Switch between timeline and list view modes',
                         icon: Icons.swap_horiz,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const ViewToggleDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const ViewToggleDemo()),
                         ),
                       ),
                       _DemoCard(
@@ -308,43 +314,57 @@ class HomePage extends StatelessWidget {
                         icon: Icons.event_note,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const MinimalCalendarListDemo()),
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const MinimalCalendarListDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Calendar View Only Demo',
-                        description: 'Clean calendar view with custom event cards',
+                        description:
+                            'Clean calendar view with custom event cards',
                         icon: Icons.view_agenda,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const CalendarViewOnlyDemo()),
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const CalendarViewOnlyDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Custom List Builder Demo',
-                        description: 'Calendar with custom list builder for events display',
+                        description:
+                            'Calendar with custom list builder for events display',
                         icon: Icons.list,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const CustomListBuilderDemo()),
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const CustomListBuilderDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Custom Turkish Events Demo',
-                        description: 'Calendar with custom event styling and interactions',
+                        description:
+                            'Calendar with custom event styling and interactions',
                         icon: Icons.event,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const CustomTurkishEventsDemo()),
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const CustomTurkishEventsDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Custom Japanese Events Demo',
-                        description: 'Calendar with custom event styling and interactions',
+                        description:
+                            'Calendar with custom event styling and interactions',
                         icon: Icons.event,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const CustomJapaneseEventsDemo()),
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const CustomJapaneseEventsDemo()),
                         ),
                       ),
                       _DemoCard(
@@ -353,16 +373,19 @@ class HomePage extends StatelessWidget {
                         icon: Icons.calendar_today,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const BasicDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const BasicDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Multi-Column Demo',
-                        description: 'Calendar with multiple columns for different event types',
+                        description:
+                            'Calendar with multiple columns for different event types',
                         icon: Icons.view_column,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const MultiColumnDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const MultiColumnDemo()),
                         ),
                       ),
                       _DemoCard(
@@ -371,16 +394,19 @@ class HomePage extends StatelessWidget {
                         icon: Icons.palette,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const ThemeDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const ThemeDemo()),
                         ),
                       ),
                       _DemoCard(
                         title: 'Compact Demo',
-                        description: 'Compact calendar view with rounded events',
+                        description:
+                            'Compact calendar view with rounded events',
                         icon: Icons.view_compact,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const CompactDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const CompactDemo()),
                         ),
                       ),
                       _DemoCard(
@@ -389,7 +415,8 @@ class HomePage extends StatelessWidget {
                         icon: Icons.format_list_bulleted,
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const MinimalDemo()),
+                          MaterialPageRoute(
+                              builder: (context) => const MinimalDemo()),
                         ),
                       ),
                     ],
@@ -417,7 +444,8 @@ class _DemoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final listView = MediaQuery.of(context).size.width > 760 || MediaQuery.of(context).size.width < 470;
+    final listView = MediaQuery.of(context).size.width > 760 ||
+        MediaQuery.of(context).size.width < 470;
 
     return Card(
       clipBehavior: Clip.antiAlias,

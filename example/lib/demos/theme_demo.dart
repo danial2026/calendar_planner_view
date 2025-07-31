@@ -94,7 +94,8 @@ class ThemeDemo extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Text(
                   'Select Theme',
                   style: theme.textTheme.titleLarge,
@@ -106,7 +107,9 @@ class ThemeDemo extends StatelessWidget {
                 return ListTile(
                   leading: Icon(
                     appTheme.icon,
-                    color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurface,
+                    color: isSelected
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurface,
                   ),
                   title: Text(appTheme.name),
                   trailing: isSelected
