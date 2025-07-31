@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+* Refactored `CalendarPlannerView` layout by removing unnecessary `Expanded` and `Flexible` widgets.
+* Simplified the structure of the title and toggle buttons for improved readability and maintainability.
+* No change in functionality; UI remains consistent.
+
 ## 0.3.1
 
 * Added more screenshots to the documentation for better visual reference

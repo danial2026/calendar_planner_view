@@ -776,17 +776,16 @@ class CalendarPlannerView extends HookWidget {
           padding:
               const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
           child: Row(
+            mainAxisSize: MainAxisSize.max,
             children: [
-              Expanded(
-                child: Text(
-                  calendarTitle,
-                  style: calendarTitleStyle ??
-                      theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.onSurface,
-                      ),
-                  overflow: TextOverflow.ellipsis,
-                ),
+              Text(
+                calendarTitle,
+                style: calendarTitleStyle ??
+                    theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(width: 8),
               IconButton(
@@ -1021,39 +1020,34 @@ class CalendarPlannerView extends HookWidget {
               if (titleCalendarWidget != null) titleCalendarWidget!,
               const Spacer(),
               if (enableViewToggle)
-                Flexible(
-                  child: toggleButtonsWidget ??
-                      ToggleButtons(
-                        isSelected: [
-                          viewType.value == CalendarViewType.month,
-                          viewType.value == CalendarViewType.week
-                        ],
-                        onPressed: (index) {
-                          viewType.value = index == 0
-                              ? CalendarViewType.month
-                              : CalendarViewType.week;
-                        },
-                        borderRadius: BorderRadius.circular(8),
-                        color: toggleColor ??
-                            theme.colorScheme.onSurface.withAlpha(51),
-                        selectedColor:
-                            toggleColor ?? theme.colorScheme.onSurface,
-                        fillColor: toggleColorBackground ??
-                            theme.colorScheme.surfaceContainerHighest,
-                        children: [
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Text(monthLabelText),
-                          ),
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Text(weekLabelText),
-                          ),
-                        ],
-                      ),
-                ),
+                toggleButtonsWidget ??
+                    ToggleButtons(
+                      isSelected: [
+                        viewType.value == CalendarViewType.month,
+                        viewType.value == CalendarViewType.week
+                      ],
+                      onPressed: (index) {
+                        viewType.value = index == 0
+                            ? CalendarViewType.month
+                            : CalendarViewType.week;
+                      },
+                      borderRadius: BorderRadius.circular(8),
+                      color: toggleColor ??
+                          theme.colorScheme.onSurface.withAlpha(51),
+                      selectedColor: toggleColor ?? theme.colorScheme.onSurface,
+                      fillColor: toggleColorBackground ??
+                          theme.colorScheme.surfaceContainerHighest,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text(monthLabelText),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text(weekLabelText),
+                        ),
+                      ],
+                    ),
             ],
           ),
         ),
