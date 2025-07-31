@@ -1,8 +1,19 @@
 # Calendar Planner View
 
-A customizable daily calendar planner view with time-based events and Material 3 design.
+A customizable daily calendar planner view with time-based events and Material 3 design
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-View%20Online-blue)](https://calendar-planner-view.pages.dev/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-View%20Online-blue?logo=flutter)](https://calendar-planner-view.pages.dev/)
+
+## Live Demo
+
+<div align="center">
+
+✨ **Try the Interactive Demo!** ✨  
+Explore all features and customization options:
+
+[![Open Live Demo](https://img.shields.io/badge/Open%20Live%20Demo-Click%20Here-blue?style=for-the-badge&logo=flutter)](https://calendar-planner-view.pages.dev/)
+
+</div>
 
 ## Screenshots
 
