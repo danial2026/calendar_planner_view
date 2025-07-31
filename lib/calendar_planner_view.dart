@@ -19,23 +19,22 @@ export 'src/time_labels.dart';
 /// A customizable calendar planner view with advanced localization support.
 ///
 /// This package provides a flexible and customizable calendar planner view that
-/// allows users to display and manage time-based events in both daily and monthly views.
-/// It includes features such as:
-/// * Time-based daily calendar with customizable time range
+/// displays events in a modern, card-based list format by default, with optional
+/// timeline view for traditional hourly layouts. Key features include:
+/// * Modern List View (Default): Beautiful card-based event display with enhanced UX
+/// * Custom List Builder: Complete control over event layout and styling
+/// * Optional Timeline View: Traditional hourly timeline available via toggle
+/// * Time-based event management with customizable time ranges
 /// * Month and week view support with smooth transitions
-/// * Customizable event items with support for overlapping events
 /// * Material 3 design support with theme awareness
-/// * Theme support
 /// * Flexible date picker (top or modal) with complete customization
-/// * Sticky time labels with current hour highlighting
-/// * Multi-column layout support
+/// * Multi-column layout support for event categorization
 /// * Event indicators with customizable shapes and colors
 /// * Responsive design for all screen sizes
 /// * Enhanced localization support for various languages (including Turkish and Japanese)
-/// * Current time indicator
-/// * Event overlap handling
-/// * Theme-aware styling
+/// * Event overlap handling and smart positioning
 /// * Loading overlay with customizable appearance
+/// * Advanced animation support for smooth transitions
 ///
 /// ## Installation
 /// Add this to your package's `pubspec.yaml` file:
@@ -99,43 +98,65 @@ export 'src/time_labels.dart';
 ///   ),
 ///   loadingOverlayColor: Colors.black12,
 ///   showContentWhileLoading: false,
+/// Toggle between list view (default) and timeline view:
+///   showListView: false, // Switch to timeline view mode
+/// Custom list builder for complete control over event display:
+///   listBuilder: (context, events, selectedDate) => CustomScrollView(
+///     slivers: [
+///       SliverToBoxAdapter(
+///         child: Text('Events for ${selectedDate.day}/${selectedDate.month}'),
+///       ),
+///       SliverList(
+///         delegate: SliverChildBuilderDelegate(
+///           (context, index) => CustomEventCard(events[index]),
+///           childCount: events.length,
+///         ),
+///       ),
+///     ],
+///   ),
 /// )
 ///
 /// ## Features
-/// * **Time-based Events**: Display events with specific start and end times
-/// * **Multiple Views**: Switch between month and week views with smooth transitions
-/// * **Customizable Styling**: Theme-aware design with Material 3 support
-/// * **Event Management**: Add, edit, and delete events with overlap handling
-/// * **Date Navigation**: Flexible date selection with top or modal picker
-/// * **Responsive Design**: Adapts to different screen sizes
-/// * **Accessibility**: Support for screen readers and keyboard navigation
-/// * **Multi-column Layout**: Organize events into separate columns
-/// * **Event Overlap Handling**: Smart positioning of overlapping events
-/// * **Custom Event Builders**: Create custom event displays
-/// * **Time Range Control**: Set custom start and end hours
-/// * **Event Indicators**: Visual dots with customizable shapes and colors
-/// * **Date Change Callbacks**: Respond to date selection changes
-/// * **Current Hour Highlighting**: Visual indicator for current time
-/// * **Current Time Indicator**: Shows current time line in the timeline
-/// * **Custom Time Labels**: Format time labels with custom builder
-/// * **Localization**: Enhanced support for different languages and date formats
-/// * **Loading Overlay**: Customizable loading state with optional content visibility
-/// * **Dropdown Styling**: Custom border and padding options for dropdown menus
+/// * Time-based Events: Display events with specific start and end times
+/// * Multiple Views: Switch between month and week views with smooth transitions
+/// * Customizable Styling: Theme-aware design with Material 3 support
+/// * Event Management: Add, edit, and delete events with overlap handling
+/// * Date Navigation: Flexible date selection with top or modal picker
+/// * Responsive Design: Adapts to different screen sizes
+/// * Accessibility: Support for screen readers and keyboard navigation
+/// * Multi-column Layout: Organize events into separate columns
+/// * Event Overlap Handling: Smart positioning of overlapping events
+/// * Custom Event Builders: Create custom event displays
+/// * Time Range Control: Set custom start and end hours
+/// * Event Indicators: Visual dots with customizable shapes and colors
+/// * Date Change Callbacks: Respond to date selection changes
+/// * Current Hour Highlighting: Visual indicator for current time
+/// * Current Time Indicator: Shows current time line in the timeline
+/// * Custom Time Labels: Format time labels with custom builder
+/// * Localization: Enhanced support for different languages and date formats
+/// * Loading Overlay: Customizable loading state with optional content visibility
+/// * Dropdown Styling: Custom border and padding options for dropdown menus
+/// * Custom List Builder: Complete control over event list display with custom layouts
+/// * Calendar-Only Mode: Use only the calendar picker with custom event display layouts
+/// * Modern List View: Enhanced card-based event display as the default experience
+/// * View Mode Toggle: Easy switching between modern list layouts and traditional timeline
 ///
 /// ## Multi-column Layout
 /// The calendar planner supports organizing events into multiple columns:
+/// * Timeline View: Events are positioned in visual columns with headers and dropdowns
+/// * List View: Column information is shown as badges/tags on event cards
 /// * Define columns with unique IDs and optional titles (supports localized text)
 /// * Assign events to specific columns using `columnId`
-/// * Automatic column width calculation
-/// * Visual column dividers
+/// * Timeline: Automatic column width calculation with visual dividers
+/// * Timeline: Column headers and dropdown filtering available
+/// * List: Column info displayed as category tags on events
 /// * Minimum 2 columns, maximum 10 columns
 /// * Events without columnId use default column
-/// * Customizable column titles and styling with enhanced dropdown options
 ///
 /// ## Date Picker
 /// The widget offers two date picker modes:
-/// * **Top Position**: Always visible above the timeline
-/// * **Modal Position**: Appears in an animated dialog with:
+/// * Top Position: Always visible above the timeline
+/// * Modal Position: Appears in an animated dialog with:
 ///   - Smooth scale and fade animations
 ///   - Gradient header with calendar icon
 ///   - "Today" button with icon
@@ -147,6 +168,33 @@ export 'src/time_labels.dart';
 ///     - Calendar container styling
 ///     - Date range constraints
 ///     - Header styling
+///
+/// ## View Mode Toggle
+/// The `showListView` parameter allows switching between list view and timeline display modes:
+/// * List Mode (default): Modern card-based event list with chronological ordering
+/// * Timeline Mode: Traditional hourly timeline with time labels and event positioning
+/// * Custom List Builder: When `showListView: true` (default), optionally provide `listBuilder` for complete customization
+/// * Default List View: If no `listBuilder` provided, shows a clean default list layout
+/// * Seamless Integration: Both modes maintain full calendar picker functionality
+///
+/// ## Custom List Builder
+/// The `listBuilder` parameter (when `showListView: true` - default) allows complete customization:
+/// * Replaces Default List: Substitutes the default list with your custom widget
+/// * Filtered Event Access: Receives pre-filtered events for the selected date
+/// * Date Context: Provides the selected date for custom formatting and display
+/// * Flexible Layouts: Supports any Flutter widget (ListView, GridView, CustomScrollView, Column, etc.)
+/// * Calendar Integration: Maintains full calendar picker functionality at the top
+/// * Creative Freedom: Perfect for card layouts, grouped displays, agenda views, or any custom visualization
+/// * Event Interaction: Handle event taps and interactions within your custom builder
+/// * Responsive Design: Build layouts that adapt to different screen sizes
+/// * Theme Awareness: Access theme data for consistent styling
+///
+/// Example use cases:
+/// * Card-based event lists with custom styling
+/// * Grouped events by time or category
+/// * Agenda-style layouts with enhanced typography
+/// * Grid views for visual event browsing
+/// * Alternative list representations with enhanced UX
 ///
 /// ## Callbacks
 /// The widget provides several callbacks for handling user interactions:

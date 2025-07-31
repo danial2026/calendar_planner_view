@@ -232,6 +232,9 @@ class CalendarPlannerView extends HookWidget {
     this.loadingBuilder,
     this.loadingOverlayColor,
     this.showContentWhileLoading = true,
+    this.selectedDate,
+    this.listBuilder,
+    this.showListView = false,
   });
 
   /// List of events to display in the calendar
@@ -723,6 +726,21 @@ class CalendarPlannerView extends HookWidget {
   /// If false, only the loading indicator will be shown
   final bool showContentWhileLoading;
 
+  /// Initial selected date for the calendar
+  /// If not provided, defaults to current date
+  final DateTime? selectedDate;
+
+  /// Custom builder for the list section
+  /// Completely replaces the entire timeline view (including time labels and scroll container)
+  /// with a custom widget. Receives filtered events for the selected date.
+  /// Parameters: context, events for selected date, selected date
+  final Widget Function(BuildContext, List<CalendarEvent>, DateTime)? listBuilder;
+
+  /// Whether to show list view instead of timeline view
+  /// When true, uses listBuilder if provided, otherwise shows a default list
+  /// When false, shows the traditional timeline view with time labels
+  final bool showListView;
+
   String _formattedDate(DateTime date) {
     return CalendarDateUtils.formatDate(date, format: dateFormat, locale: locale);
   }
@@ -750,13 +768,16 @@ class CalendarPlannerView extends HookWidget {
           padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
           child: Row(
             children: [
-              Text(
-                calendarTitle,
-                style: calendarTitleStyle ??
-                    theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: theme.colorScheme.onSurface,
-                    ),
+              Expanded(
+                child: Text(
+                  calendarTitle,
+                  style: calendarTitleStyle ??
+                      theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               const SizedBox(width: 8),
               IconButton(
@@ -952,30 +973,32 @@ class CalendarPlannerView extends HookWidget {
                   );
                 },
               ),
-              titleCalendarWidget ?? const SizedBox.shrink(),
+              if (titleCalendarWidget != null) titleCalendarWidget!,
               const Spacer(),
               if (enableViewToggle)
-                toggleButtonsWidget ??
-                    ToggleButtons(
-                      isSelected: [viewType.value == CalendarViewType.month, viewType.value == CalendarViewType.week],
-                      onPressed: (index) {
-                        viewType.value = index == 0 ? CalendarViewType.month : CalendarViewType.week;
-                      },
-                      borderRadius: BorderRadius.circular(8),
-                      color: toggleColor ?? theme.colorScheme.onSurface.withAlpha(51),
-                      selectedColor: toggleColor ?? theme.colorScheme.onSurface,
-                      fillColor: toggleColorBackground ?? theme.colorScheme.surfaceContainerHighest,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                          child: Text(monthLabelText),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                          child: Text(weekLabelText),
-                        ),
-                      ],
-                    ),
+                Flexible(
+                  child: toggleButtonsWidget ??
+                      ToggleButtons(
+                        isSelected: [viewType.value == CalendarViewType.month, viewType.value == CalendarViewType.week],
+                        onPressed: (index) {
+                          viewType.value = index == 0 ? CalendarViewType.month : CalendarViewType.week;
+                        },
+                        borderRadius: BorderRadius.circular(8),
+                        color: toggleColor ?? theme.colorScheme.onSurface.withAlpha(51),
+                        selectedColor: toggleColor ?? theme.colorScheme.onSurface,
+                        fillColor: toggleColorBackground ?? theme.colorScheme.surfaceContainerHighest,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: Text(monthLabelText),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: Text(weekLabelText),
+                          ),
+                        ],
+                      ),
+                ),
             ],
           ),
         ),
@@ -1141,13 +1164,14 @@ class CalendarPlannerView extends HookWidget {
             ),
           ),
         // Column title dropdown
-        if (columnLabelType == ColumnLabelType.dropdown)
+        if (!showListView && columnLabelType == ColumnLabelType.dropdown)
           buildCustomDropdown(
             context: context,
             selectedColumnId: selectedColumnId,
           ),
         // Column titles
-        if (columns.isNotEmpty &&
+        if (!showListView &&
+            columns.isNotEmpty &&
             (columnLabelType == ColumnLabelType.columnHeaders || (showColumnHeadersInDropdownAllOption && selectedColumnId.value == 'all')))
           Row(
             children: [
@@ -1192,50 +1216,106 @@ class CalendarPlannerView extends HookWidget {
               ),
             ],
           ),
-        // Event list and time labels
+        // Event list and time labels or custom list builder
         Expanded(
-          child: SingleChildScrollView(
-            controller: scrollController,
-            child: SizedBox(
-              height: (endHour - startHour) * hourRowHeight, // duration of hours * height of each hour
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: timeLabelWidth,
-                    child: TimeLabels(
-                      startHour: startHour,
-                      endHour: endHour,
-                      highlightCurrentHour: highlightCurrentHour,
-                      customTimeLabelBuilder: timeLabelBuilder,
-                      style: timeLabelStyle,
-                      type: timeLabelType,
+          child: !showListView
+              ? SingleChildScrollView(
+                  controller: scrollController,
+                  child: SizedBox(
+                    height: (endHour - startHour) * hourRowHeight, // duration of hours * height of each hour
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: timeLabelWidth,
+                          child: TimeLabels(
+                            startHour: startHour,
+                            endHour: endHour,
+                            highlightCurrentHour: highlightCurrentHour,
+                            customTimeLabelBuilder: timeLabelBuilder,
+                            style: timeLabelStyle,
+                            type: timeLabelType,
+                          ),
+                        ),
+                        Expanded(
+                          child: EventList(
+                            events: filteredEvents,
+                            onEventTap: onEventTap,
+                            startHour: startHour,
+                            endHour: endHour,
+                            eventBuilder: eventBuilder,
+                            scrollController: scrollController,
+                            selectedDate: selectedDate.value,
+                            columns: (columnLabelType == ColumnLabelType.columnHeaders ||
+                                    (showColumnHeadersInDropdownAllOption && selectedColumnId.value == 'all'))
+                                ? columns
+                                : [],
+                            titleTextStyle: titleTextStyle,
+                            timeTextStyle: timeTextStyle,
+                            descriptionTextStyle: descriptionTextStyle,
+                            showCurrentTimeIndicator: showCurrentTimeIndicator,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Expanded(
-                    child: EventList(
-                      events: filteredEvents,
-                      onEventTap: onEventTap,
-                      startHour: startHour,
-                      endHour: endHour,
-                      eventBuilder: eventBuilder,
-                      scrollController: scrollController,
-                      selectedDate: selectedDate.value,
-                      columns: (columnLabelType == ColumnLabelType.columnHeaders ||
-                              (showColumnHeadersInDropdownAllOption && selectedColumnId.value == 'all'))
-                          ? columns
-                          : [],
-                      titleTextStyle: titleTextStyle,
-                      timeTextStyle: timeTextStyle,
-                      descriptionTextStyle: descriptionTextStyle,
-                      showCurrentTimeIndicator: showCurrentTimeIndicator,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+                )
+              : (listBuilder != null
+                  ? listBuilder!(context, filteredEvents, selectedDate.value)
+                  : _buildDefaultListView(context, filteredEvents, selectedDate.value)),
         ),
       ],
+    );
+  }
+
+  /// Default list view when no listBuilder is provided
+  Widget _buildDefaultListView(BuildContext context, List<CalendarEvent> events, DateTime selectedDate) {
+    final theme = Theme.of(context);
+
+    if (events.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.event_available,
+              size: 64,
+              color: theme.colorScheme.onSurfaceVariant.withAlpha(100),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No events scheduled',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final sortedEvents = List<CalendarEvent>.from(events)..sort((a, b) => a.startTime.compareTo(b.startTime));
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: sortedEvents.length,
+      itemBuilder: (context, index) {
+        final event = sortedEvents[index];
+        return Card(
+          margin: const EdgeInsets.only(bottom: 8),
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundColor: event.color,
+              radius: 6,
+            ),
+            title: Text(event.title),
+            subtitle: Text(
+              '${event.startTime.hour}:${event.startTime.minute.toString().padLeft(2, '0')} - '
+              '${event.endTime.hour}:${event.endTime.minute.toString().padLeft(2, '0')}',
+            ),
+            onTap: () => onEventTap?.call(event),
+          ),
+        );
+      },
     );
   }
 
@@ -1312,7 +1392,7 @@ class CalendarPlannerView extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final selectedDate = useState(DateTime.now());
+    final selectedDate = useState(this.selectedDate ?? DateTime.now());
     final scrollController = useScrollController();
     final now = DateTime.now();
     final midnightToday = CalendarDateUtils.getMidnight(now);

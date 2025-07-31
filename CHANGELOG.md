@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+* Added `listBuilder` parameter for complete customization of event display
+* Added `selectedDate` parameter to control initial calendar date
+* Added `showListView` parameter to toggle between list view and timeline modes
+* New custom list builder functionality allows complete event display customization
+* Default list view provided when no `listBuilder` specified
+* Added Calendar View Only demo showcasing card-based event display
+* Added View Toggle demo showing both list view and timeline modes
+* Added Minimal Calendar List demo with simple list implementation
+* Enhanced documentation with listBuilder and view toggle usage examples
+* Improved flexibility for creating modern event visualizations
+* Timeline view preserved for users who prefer traditional hourly layout
+
 ## 0.2.3
 
 * Added calendarDatePickerButtonsWidget

@@ -26,6 +26,7 @@ A customizable daily calendar planner view with time-based events and Material 3
 * Time-based daily calendar view
 * Month and week view modes
 * Customizable event display
+* Custom list builder for complete event layout control
 * Material 3 design support
 * Customizable theme support
 * Customizable date picker
@@ -76,6 +77,64 @@ CalendarPlannerView(
     color: Colors.black,
     fontWeight: FontWeight.bold,
   ),
+)
+
+// Toggle between list view (default) and timeline view modes
+CalendarPlannerView(
+  events: myEvents,
+  selectedDate: DateTime.now(),
+  datePickerPosition: DatePickerPosition.top,
+  enableViewToggle: true,
+  showListView: false, // Toggle to timeline view mode
+  listBuilder: (context, events, selectedDate) {
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Text(
+              'Events for ${selectedDate.day}/${selectedDate.month}',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+        ),
+        SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) {
+              final event = events[index];
+              return Card(
+                child: ListTile(
+                  title: Text(event.title),
+                  subtitle: Text('${event.startTime.hour}:${event.startTime.minute.toString().padLeft(2, '0')}'),
+                  leading: CircleAvatar(backgroundColor: event.color),
+                  onTap: () => print('Custom event tap: ${event.title}'),
+                ),
+              );
+            },
+            childCount: events.length,
+          ),
+        ),
+      ],
+    );
+  },
+)
+
+// Use default list view without custom builder (default behavior)
+CalendarPlannerView(
+  events: myEvents,
+  // showListView: true is default, no need to specify
+  datePickerPosition: DatePickerPosition.top,
+  onEventTap: (event) => print('Event tapped: ${event.title}'),
+)
+
+// Use timeline view (opt-in)
+CalendarPlannerView(
+  events: myEvents,
+  showListView: false, // Switch to traditional timeline view
+  datePickerPosition: DatePickerPosition.top,
+  startHour: 8,
+  endHour: 18,
+  onEventTap: (event) => print('Event tapped: ${event.title}'),
 )
 ```
 

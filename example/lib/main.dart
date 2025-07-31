@@ -10,6 +10,10 @@ import 'demos/custom_japanese_events_demo.dart';
 import 'demos/theme_demo.dart';
 import 'demos/compact_demo.dart';
 import 'demos/minimal_demo.dart';
+import 'demos/custom_list_builder_demo.dart';
+import 'demos/calendar_view_only_demo.dart';
+import 'demos/minimal_calendar_list_demo.dart';
+import 'demos/view_toggle_demo.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -138,6 +142,30 @@ class HomePage extends StatelessWidget {
 
     final demos = [
       (
+        title: 'View Toggle Demo',
+        description: 'Switch between timeline and list view modes',
+        icon: Icons.swap_horiz,
+        route: const ViewToggleDemo(),
+      ),
+      (
+        title: 'Minimal Calendar List Demo',
+        description: 'Simple calendar with basic event list',
+        icon: Icons.event_note,
+        route: const MinimalCalendarListDemo(),
+      ),
+      (
+        title: 'Calendar View Only Demo',
+        description: 'Clean calendar view with custom event cards',
+        icon: Icons.view_agenda,
+        route: const CalendarViewOnlyDemo(),
+      ),
+      (
+        title: 'Custom List Builder Demo',
+        description: 'Calendar with custom list builder for events display',
+        icon: Icons.list,
+        route: const CustomListBuilderDemo(),
+      ),
+      (
         title: 'Custom Turkish Events Demo',
         description: 'Calendar with custom event styling and interactions',
         icon: Icons.event,
@@ -265,6 +293,42 @@ class HomePage extends StatelessWidget {
                     childAspectRatio: 0.75,
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     children: [
+                      _DemoCard(
+                        title: 'View Toggle Demo',
+                        description: 'Switch between timeline and list view modes',
+                        icon: Icons.swap_horiz,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const ViewToggleDemo()),
+                        ),
+                      ),
+                      _DemoCard(
+                        title: 'Minimal Calendar List Demo',
+                        description: 'Simple calendar with basic event list',
+                        icon: Icons.event_note,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const MinimalCalendarListDemo()),
+                        ),
+                      ),
+                      _DemoCard(
+                        title: 'Calendar View Only Demo',
+                        description: 'Clean calendar view with custom event cards',
+                        icon: Icons.view_agenda,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const CalendarViewOnlyDemo()),
+                        ),
+                      ),
+                      _DemoCard(
+                        title: 'Custom List Builder Demo',
+                        description: 'Calendar with custom list builder for events display',
+                        icon: Icons.list,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const CustomListBuilderDemo()),
+                        ),
+                      ),
                       _DemoCard(
                         title: 'Custom Turkish Events Demo',
                         description: 'Calendar with custom event styling and interactions',
