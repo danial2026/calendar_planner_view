@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.6
+
+* Fixed the Jalali month-navigation chevrons in RTL apps: the header row was pinned to LTR while the chevron glyphs auto-mirror with the text direction, which made the arrows point inwards and keep LTR positions
+* The Jalali month header now follows the ambient text direction: in RTL the left chevron goes to the next month and the right chevron to the previous one, with both arrows pointing outwards
+
 ## 0.3.5
 
 * Fixed "BOTTOM OVERFLOWED" errors in Jalali day cells when a day has events: the event dots reused a marker widget with a 36px top padding that is designed for TableCalendar's bottom-anchored marker slot

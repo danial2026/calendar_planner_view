@@ -70,6 +70,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('RTL Jalali month header mirrors navigation chevrons', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: FlexibleDatePicker(
+              selectedDate: DateTime(2024, 3, 20),
+              onDateChanged: (_) {},
+              isJalali: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final nextButton = tester.getCenter(find.byIcon(Icons.chevron_right));
+    final previousButton = tester.getCenter(find.byIcon(Icons.chevron_left));
+    expect(nextButton.dx, lessThan(previousButton.dx));
+
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    await tester.pump();
+    expect(find.text('اردیبهشت ۱۴۰۳'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pump();
+    expect(find.text('فروردین ۱۴۰۳'), findsOneWidget);
+
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('event dots do not overflow Jalali month day cells', (
     tester,
   ) async {

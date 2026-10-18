@@ -930,7 +930,6 @@ class _JalaliCalendar extends HookWidget {
     return Column(
       children: [
         Row(
-          textDirection: TextDirection.ltr,
           children: [
             chevron(Icons.chevron_left, goPrevious),
             Expanded(
