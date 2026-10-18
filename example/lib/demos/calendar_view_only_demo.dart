@@ -133,7 +133,7 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceVariant.withAlpha(30),
+                color: theme.colorScheme.surfaceContainerHighest.withAlpha(30),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -191,7 +191,7 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                       colors: [
                         theme.colorScheme.primaryContainer,
                         theme.colorScheme.primaryContainer.withAlpha(150),
-                        theme.colorScheme.surfaceVariant.withAlpha(100),
+                        theme.colorScheme.surfaceContainerHighest.withAlpha(100),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(20),
@@ -401,7 +401,7 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color:
-                                theme.colorScheme.surfaceVariant.withAlpha(50),
+                                theme.colorScheme.surfaceContainerHighest.withAlpha(50),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -534,7 +534,7 @@ class _CalendarViewOnlyDemoState extends State<CalendarViewOnlyDemo> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Calendar View Only'),
-        backgroundColor: theme.colorScheme.surfaceVariant.withAlpha(100),
+        backgroundColor: theme.colorScheme.surfaceContainerHighest.withAlpha(100),
         elevation: 0,
       ),
       body: CalendarPlannerView(

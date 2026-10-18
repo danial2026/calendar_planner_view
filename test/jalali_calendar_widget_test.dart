@@ -1,0 +1,72 @@
+import 'package:calendar_planner_view/calendar_planner_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('Jalali calendar renders and pages by Jalali months', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    var selected = DateTime(2024, 3, 20);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: FlexibleDatePicker(
+              selectedDate: selected,
+              onDateChanged: (date) => selected = date,
+              isJalali: true,
+              outsideDaysVisible: false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('فروردین ۱۴۰۳'), findsOneWidget);
+    expect(find.text('ش'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.chevron_right));
+    await tester.pump();
+    expect(find.text('اردیبهشت ۱۴۰۳'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    await tester.pump();
+    expect(find.text('اسفند ۱۴۰۲'), findsOneWidget);
+
+    await tester.tap(find.text('۱۰'));
+    await tester.pump();
+    expect(selected.year, 2024);
+    expect(selected.month, 2);
+    expect(selected.day, 29);
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Gregorian calendar stays unchanged when isJalali is false', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FlexibleDatePicker(
+            selectedDate: DateTime(2024, 3, 20),
+            onDateChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+  });
+}

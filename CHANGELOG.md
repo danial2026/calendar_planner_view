@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.4
+
+* Added `isJalali` flag to `CalendarPlannerView` and `FlexibleDatePicker` to render a real Jalali (Solar Hijri) calendar
+* New `JalaliUtils` utility: Gregorian ⇄ Jalali conversion, Persian month names, month lengths (leap-year aware) and Persian digit formatting
+* Jalali mode pages by Jalali months with correct month lengths and leap years, renders Persian day numbers and defaults to a Saturday-first week
+* Gregorian `DateTime`s are still reported through `onDateChanged`, so existing events and callbacks keep working unchanged
+* Added a Persian (Farsi) example demo with RTL layout
+
 ## 0.3.3
 
 * Add `noEventsLabel` property to `CalendarPlannerView` for customizable no-events message. Default is 'No events scheduled'.

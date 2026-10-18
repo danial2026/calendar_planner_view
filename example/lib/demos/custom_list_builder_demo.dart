@@ -540,7 +540,7 @@ class _CustomListBuilderDemoState extends State<CustomListBuilderDemo> {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color:
-                                theme.colorScheme.surfaceVariant.withAlpha(40),
+                                theme.colorScheme.surfaceContainerHighest.withAlpha(40),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(

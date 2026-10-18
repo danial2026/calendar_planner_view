@@ -7,6 +7,7 @@ import 'demos/basic_demo.dart';
 import 'demos/multi_column_demo.dart';
 import 'demos/custom_turkish_events_demo.dart';
 import 'demos/custom_japanese_events_demo.dart';
+import 'demos/custom_persian_events_demo.dart';
 import 'demos/theme_demo.dart';
 import 'demos/compact_demo.dart';
 import 'demos/minimal_demo.dart';
@@ -63,13 +64,13 @@ class MyApp extends StatelessWidget {
         foregroundColor: isDark ? Colors.white : Colors.black,
         elevation: 0,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
@@ -177,6 +178,13 @@ class HomePage extends StatelessWidget {
         description: 'Calendar with custom event styling and interactions',
         icon: Icons.event,
         route: const CustomJapaneseEventsDemo(),
+      ),
+      (
+        title: 'Custom Persian Events Demo',
+        description:
+            'Jalali (Solar Hijri) calendar with Farsi UI and RTL layout',
+        icon: Icons.calendar_month,
+        route: const CustomPersianEventsDemo(),
       ),
       (
         title: 'Basic Demo',
@@ -365,6 +373,18 @@ class HomePage extends StatelessWidget {
                           MaterialPageRoute(
                               builder: (context) =>
                                   const CustomJapaneseEventsDemo()),
+                        ),
+                      ),
+                      _DemoCard(
+                        title: 'Custom Persian Events Demo',
+                        description:
+                            'Jalali (Solar Hijri) calendar with Farsi UI and RTL layout',
+                        icon: Icons.calendar_month,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const CustomPersianEventsDemo()),
                         ),
                       ),
                       _DemoCard(

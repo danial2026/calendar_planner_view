@@ -217,6 +217,7 @@ class CalendarPlannerView extends HookWidget {
     this.isTodayHighlighted = true,
     this.canMarkersOverflow = true,
     this.outsideDaysVisible = true,
+    this.isJalali = false,
     this.markersMaxCount = 4,
     this.markerSizeScale = 0.2,
     this.markersAnchor = 0.7,
@@ -667,6 +668,10 @@ class CalendarPlannerView extends HookWidget {
   /// Whether to show days outside the current month
   final bool outsideDaysVisible;
 
+  /// Whether to render a real Jalali (Solar Hijri) calendar for the date
+  /// picker. See [FlexibleDatePicker.isJalali].
+  final bool isJalali;
+
   /// Maximum number of event markers to display per day
   final int markersMaxCount;
 
@@ -988,6 +993,7 @@ class CalendarPlannerView extends HookWidget {
                                   isTodayHighlighted: isTodayHighlighted,
                                   canMarkersOverflow: canMarkersOverflow,
                                   outsideDaysVisible: outsideDaysVisible,
+                                  isJalali: isJalali,
                                   markersMaxCount: markersMaxCount,
                                   markerSizeScale: markerSizeScale,
                                   markersAnchor: markersAnchor,
@@ -1114,6 +1120,7 @@ class CalendarPlannerView extends HookWidget {
             isTodayHighlighted: isTodayHighlighted,
             canMarkersOverflow: canMarkersOverflow,
             outsideDaysVisible: outsideDaysVisible,
+            isJalali: isJalali,
             markersMaxCount: markersMaxCount,
             markerSizeScale: markerSizeScale,
             markersAnchor: markersAnchor,
@@ -1186,6 +1193,7 @@ class CalendarPlannerView extends HookWidget {
             isTodayHighlighted: isTodayHighlighted,
             canMarkersOverflow: canMarkersOverflow,
             outsideDaysVisible: outsideDaysVisible,
+            isJalali: isJalali,
             markersMaxCount: markersMaxCount,
             markerSizeScale: markerSizeScale,
             markersAnchor: markersAnchor,

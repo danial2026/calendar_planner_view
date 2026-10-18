@@ -1,6 +1,6 @@
 name: calendar_planner_view
 description: A customizable daily calendar planner view with time-based events and Material 3 design.
-version: 0.3.3
+version: 0.3.4
 homepage: https://github.com/danial2026/calendar_planner_view
 
 environment:
@@ -13,3 +13,7 @@ dependencies:
   table_calendar: ^3.2.0
   intl: ^0.20.2
   flutter_hooks: ^0.21.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

@@ -4,6 +4,7 @@ import 'package:table_calendar/table_calendar.dart';
 import 'models/calendar_enums.dart';
 import 'models/event_model.dart';
 import 'utils/date_utils.dart';
+import 'utils/jalali_utils.dart';
 import 'utils/style_utils.dart';
 import 'models/event_utils.dart';
 
@@ -102,6 +103,7 @@ class FlexibleDatePicker extends HookWidget {
     this.isTodayHighlighted = true,
     this.canMarkersOverflow = true,
     this.outsideDaysVisible = true,
+    this.isJalali = false,
     this.markersMaxCount = 4,
     this.markerSizeScale = 0.2,
     this.markersAnchor = 0.7,
@@ -266,6 +268,13 @@ class FlexibleDatePicker extends HookWidget {
 
   /// Whether to show days outside the current month
   final bool outsideDaysVisible;
+
+  /// Whether to render a real Jalali (Solar Hijri) calendar.
+  ///
+  /// When enabled, month navigation pages by Jalali months and the header
+  /// shows the Jalali month name with the Jalali year. [monthNames] and
+  /// [weekdayNames] are treated as Persian/Jalali ordered lists.
+  final bool isJalali;
 
   /// Maximum number of event markers to display per day
   final int markersMaxCount;
@@ -493,106 +502,440 @@ class FlexibleDatePicker extends HookWidget {
                 shadowBlurRadius: calendarShadowBlurRadius,
                 shadowOffset: calendarShadowOffset,
               ),
-              child: TableCalendar(
-                startingDayOfWeek:
-                    startingDayOfWeek ?? StartingDayOfWeek.monday,
-                availableGestures: AvailableGestures.horizontalSwipe,
-                firstDay: minDate ?? DateTime(selectedDate.year - 1),
-                lastDay: maxDate ?? DateTime(selectedDate.year + 1),
-                focusedDay: selectedDate,
-                daysOfWeekHeight: 22.0,
-                selectedDayPredicate: (day) =>
-                    CalendarDateUtils.isSameDay(selectedDate, day),
-                onDaySelected: (selectedDay, focusedDay) {
-                  onDateChanged(DateTime(
-                      selectedDay.year, selectedDay.month, selectedDay.day));
-                },
-                calendarFormat: calendarFormat.value,
-                availableCalendarFormats: availableCalendarFormats ??
-                    {
-                      CalendarFormat.month: monthLabelText ?? 'Month',
-                      CalendarFormat.week: weekLabelText ?? 'Week',
-                    },
-                headerStyle: headerStyle ?? defaultHeaderStyle,
-                calendarStyle: dayStyle ?? defaultCalendarStyle,
-                calendarBuilders: CalendarBuilders(
-                  markerBuilder: (context, day, events) =>
-                      eventDotsBuilder(context, day, day),
-                  headerTitleBuilder: (context, day) => Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        CalendarDateUtils.getMonthName(day,
-                                monthNames: monthNames)
-                            .toUpperCase(),
-                        style: monthTitleStyle ??
-                            theme.textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
-                              color: theme.colorScheme.onSurface,
+              child: isJalali
+                  ? _JalaliCalendar(
+                      selectedDate: selectedDate,
+                      onDateChanged: onDateChanged,
+                      calendarFormat: calendarFormat.value,
+                      startingDayOfWeek:
+                          startingDayOfWeek ?? StartingDayOfWeek.saturday,
+                      monthNames: monthNames,
+                      weekdayNames: weekdayNames,
+                      minDate: minDate,
+                      maxDate: maxDate,
+                      monthTitleStyle: monthTitleStyle,
+                      weekdayLabelStyle: weekdayLabelStyle,
+                      dayNumberStyle: dayNumberStyle,
+                      cellShape: cellShape,
+                      cellBorderRadius: cellBorderRadius,
+                      selectedContainerColor:
+                          selectedContainerColor ?? theme.colorScheme.primary,
+                      todayContainerColor: todayContainerColor ??
+                          theme.colorScheme.primary.withAlpha(51),
+                      defaultTextColor: theme.colorScheme.onSurface,
+                      dotColor: dotColor ?? theme.colorScheme.primary,
+                      dotSize: dotSize,
+                      eventDotShape: eventDotShape,
+                      chevronIconColor:
+                          chevronIconColor ?? theme.colorScheme.onSurface,
+                      chevronIconSize: chevronIconSize,
+                      chevronIconPadding: chevronIconPadding,
+                      chevronIconStyle: chevronIconStyle,
+                      events: events,
+                      outsideDaysVisible: outsideDaysVisible,
+                    )
+                  : TableCalendar(
+                      startingDayOfWeek:
+                          startingDayOfWeek ?? StartingDayOfWeek.monday,
+                      availableGestures: AvailableGestures.horizontalSwipe,
+                      firstDay: minDate ?? DateTime(selectedDate.year - 1),
+                      lastDay: maxDate ?? DateTime(selectedDate.year + 1),
+                      focusedDay: selectedDate,
+                      daysOfWeekHeight: 22.0,
+                      selectedDayPredicate: (day) =>
+                          CalendarDateUtils.isSameDay(selectedDate, day),
+                      onDaySelected: (selectedDay, focusedDay) {
+                        onDateChanged(DateTime(selectedDay.year,
+                            selectedDay.month, selectedDay.day));
+                      },
+                      calendarFormat: calendarFormat.value,
+                      availableCalendarFormats: availableCalendarFormats ??
+                          {
+                            CalendarFormat.month: monthLabelText ?? 'Month',
+                            CalendarFormat.week: weekLabelText ?? 'Week',
+                          },
+                      headerStyle: headerStyle ?? defaultHeaderStyle,
+                      calendarStyle: dayStyle ?? defaultCalendarStyle,
+                      calendarBuilders: CalendarBuilders(
+                        markerBuilder: (context, day, events) =>
+                            eventDotsBuilder(context, day, day),
+                        headerTitleBuilder: (context, day) => Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              CalendarDateUtils.getMonthName(day,
+                                      monthNames: monthNames)
+                                  .toUpperCase(),
+                              style: monthTitleStyle ??
+                                  theme.textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1.2,
+                                    color: theme.colorScheme.onSurface,
+                                  ),
                             ),
-                      ),
-                      if (calendarFormat.value == CalendarFormat.week) ...[
-                        const SizedBox(width: 12),
-                        Container(
-                          padding: weekNumberPadding,
-                          decoration: weekNumberContainerStyle ??
-                              CalendarStyleUtils.getDefaultWeekNumberDecoration(
-                                theme,
-                                backgroundColor: weekNumberBackgroundColor,
-                                borderRadius: weekNumberBorderRadius,
+                            if (calendarFormat.value ==
+                                CalendarFormat.week) ...[
+                              const SizedBox(width: 12),
+                              Container(
+                                padding: weekNumberPadding,
+                                decoration: weekNumberContainerStyle ??
+                                    CalendarStyleUtils
+                                        .getDefaultWeekNumberDecoration(
+                                      theme,
+                                      backgroundColor:
+                                          weekNumberBackgroundColor,
+                                      borderRadius: weekNumberBorderRadius,
+                                    ),
+                                child: Text(
+                                  '$weekLabelText ${CalendarDateUtils.getWeekNumber(day)}',
+                                  style: weekNumberTextStyle ??
+                                      weekNumberStyle ??
+                                      theme.textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: weekNumberTextColor ??
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                ),
                               ),
+                            ],
+                          ],
+                        ),
+                        dowBuilder: (context, day) => Center(
                           child: Text(
-                            '$weekLabelText ${CalendarDateUtils.getWeekNumber(day)}',
-                            style: weekNumberTextStyle ??
-                                weekNumberStyle ??
-                                theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: weekNumberTextColor ??
-                                      theme.colorScheme.onSurfaceVariant,
+                            CalendarDateUtils.getWeekdayName(day,
+                                weekdayNames: weekdayNames),
+                            style: weekdayLabelStyle ??
+                                theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.colorScheme.onSurface
+                                      .withAlpha(153),
+                                ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        defaultBuilder: (context, day, focusedDay) => Center(
+                          child: Text(
+                            '${day.day}',
+                            style: dayNumberStyle ??
+                                theme.textTheme.bodyLarge?.copyWith(
+                                  color: theme.colorScheme.onSurface,
                                 ),
                           ),
                         ),
-                      ],
-                    ],
-                  ),
-                  dowBuilder: (context, day) => Center(
-                    child: Text(
-                      CalendarDateUtils.getWeekdayName(day,
-                          weekdayNames: weekdayNames),
-                      style: weekdayLabelStyle ??
-                          theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: theme.colorScheme.onSurface.withAlpha(153),
+                        outsideBuilder: (context, day, focusedDay) => Center(
+                          child: Text(
+                            '${day.day}',
+                            style: dayNumberStyle ??
+                                theme.textTheme.bodyLarge?.copyWith(
+                                  color: theme.colorScheme.onSurface
+                                      .withAlpha(102),
+                                ),
                           ),
-                      textAlign: TextAlign.center,
+                        ),
+                      ),
+                      locale: locale,
                     ),
-                  ),
-                  defaultBuilder: (context, day, focusedDay) => Center(
-                    child: Text(
-                      '${day.day}',
-                      style: dayNumberStyle ??
-                          theme.textTheme.bodyLarge?.copyWith(
-                            color: theme.colorScheme.onSurface,
-                          ),
-                    ),
-                  ),
-                  outsideBuilder: (context, day, focusedDay) => Center(
-                    child: Text(
-                      '${day.day}',
-                      style: dayNumberStyle ??
-                          theme.textTheme.bodyLarge?.copyWith(
-                            color: theme.colorScheme.onSurface.withAlpha(102),
-                          ),
-                    ),
-                  ),
-                ),
-                locale: locale,
-              ),
             ),
           );
         },
       ),
+    );
+  }
+}
+
+/// A real Jalali (Solar Hijri) calendar grid used when `isJalali` is enabled.
+///
+/// Unlike [TableCalendar] this pages by Jalali months, uses Jalali month
+/// lengths/leap years and renders Persian day numbers, while still reporting
+/// Gregorian [DateTime]s through [onDateChanged] so events keep working.
+class _JalaliCalendar extends HookWidget {
+  const _JalaliCalendar({
+    Key? key,
+    required this.selectedDate,
+    required this.onDateChanged,
+    required this.calendarFormat,
+    required this.startingDayOfWeek,
+    this.monthNames,
+    this.weekdayNames,
+    this.minDate,
+    this.maxDate,
+    this.monthTitleStyle,
+    this.weekdayLabelStyle,
+    this.dayNumberStyle,
+    this.cellShape = BoxShape.circle,
+    this.cellBorderRadius,
+    this.selectedContainerColor,
+    this.todayContainerColor,
+    this.defaultTextColor,
+    this.dotColor,
+    this.dotSize = 5.0,
+    this.eventDotShape = EventDotShape.circle,
+    this.chevronIconColor,
+    this.chevronIconSize = 24.0,
+    this.chevronIconPadding = const EdgeInsets.all(8.0),
+    this.chevronIconStyle,
+    this.events = const [],
+    this.outsideDaysVisible = true,
+  }) : super(key: key);
+
+  final DateTime selectedDate;
+  final ValueChanged<DateTime> onDateChanged;
+  final CalendarFormat calendarFormat;
+  final StartingDayOfWeek startingDayOfWeek;
+  final List<String>? monthNames;
+  final List<String>? weekdayNames;
+  final DateTime? minDate;
+  final DateTime? maxDate;
+  final TextStyle? monthTitleStyle;
+  final TextStyle? weekdayLabelStyle;
+  final TextStyle? dayNumberStyle;
+  final BoxShape cellShape;
+  final BorderRadius? cellBorderRadius;
+  final Color? selectedContainerColor;
+  final Color? todayContainerColor;
+  final Color? defaultTextColor;
+  final Color? dotColor;
+  final double dotSize;
+  final EventDotShape eventDotShape;
+  final Color? chevronIconColor;
+  final double chevronIconSize;
+  final EdgeInsets chevronIconPadding;
+  final IconThemeData? chevronIconStyle;
+  final List<CalendarEvent> events;
+  final bool outsideDaysVisible;
+
+  int get _startWeekday => switch (startingDayOfWeek) {
+        StartingDayOfWeek.monday => 1,
+        StartingDayOfWeek.tuesday => 2,
+        StartingDayOfWeek.wednesday => 3,
+        StartingDayOfWeek.thursday => 4,
+        StartingDayOfWeek.friday => 5,
+        StartingDayOfWeek.saturday => 6,
+        StartingDayOfWeek.sunday => 7,
+      };
+
+  DateTime _normalizeFocus(DateTime date, bool isWeek) {
+    final d = DateTime(date.year, date.month, date.day);
+    if (isWeek) {
+      final offset = (d.weekday - _startWeekday + 7) % 7;
+      return d.subtract(Duration(days: offset));
+    }
+    final j = JalaliUtils.fromDate(d);
+    return JalaliUtils.gregorian(j.$1, j.$2, 1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isWeek = calendarFormat == CalendarFormat.week;
+    final focus = useState<DateTime>(_normalizeFocus(selectedDate, isWeek));
+
+    useEffect(() {
+      focus.value = _normalizeFocus(selectedDate, isWeek);
+      return null;
+    }, [selectedDate, isWeek]);
+
+    void goPrevious() {
+      if (isWeek) {
+        focus.value = focus.value.subtract(const Duration(days: 7));
+        return;
+      }
+      final jj = JalaliUtils.fromDate(focus.value);
+      focus.value = jj.$2 <= 1
+          ? JalaliUtils.gregorian(jj.$1 - 1, 12, 1)
+          : JalaliUtils.gregorian(jj.$1, jj.$2 - 1, 1);
+    }
+
+    void goNext() {
+      if (isWeek) {
+        focus.value = focus.value.add(const Duration(days: 7));
+        return;
+      }
+      final jj = JalaliUtils.fromDate(focus.value);
+      focus.value = jj.$2 >= 12
+          ? JalaliUtils.gregorian(jj.$1 + 1, 1, 1)
+          : JalaliUtils.gregorian(jj.$1, jj.$2 + 1, 1);
+    }
+
+    final j = JalaliUtils.fromDate(focus.value);
+    final names = monthNames ?? JalaliUtils.monthNames;
+    final weekNames = weekdayNames ?? JalaliUtils.weekdays;
+    final title = '${names[j.$2 - 1]} ${JalaliUtils.toPersianDigits(j.$1)}';
+
+    final DateTime gridStart;
+    final int cellCount;
+    if (isWeek) {
+      final offset = (focus.value.weekday - _startWeekday + 7) % 7;
+      gridStart = focus.value.subtract(Duration(days: offset));
+      cellCount = 7;
+    } else {
+      final firstOfMonth = JalaliUtils.gregorian(j.$1, j.$2, 1);
+      final offset = (firstOfMonth.weekday - _startWeekday + 7) % 7;
+      gridStart = firstOfMonth.subtract(Duration(days: offset));
+      cellCount = 42;
+    }
+
+    final min = minDate == null
+        ? null
+        : DateTime(minDate!.year, minDate!.month, minDate!.day);
+    final max = maxDate == null
+        ? null
+        : DateTime(maxDate!.year, maxDate!.month, maxDate!.day);
+
+    Widget dayCell(DateTime date) {
+      final jd = JalaliUtils.fromDate(date);
+      final inMonth = jd.$1 == j.$1 && jd.$2 == j.$2;
+      if (!inMonth && !outsideDaysVisible) {
+        return const SizedBox.shrink();
+      }
+      final isSelected = CalendarDateUtils.isSameDay(date, selectedDate);
+      final isToday = CalendarDateUtils.isSameDay(date, DateTime.now());
+      final disabled = (min != null && date.isBefore(min)) ||
+          (max != null && date.isAfter(max));
+
+      var textColor = dayNumberStyle?.color ??
+          defaultTextColor ??
+          theme.colorScheme.onSurface;
+      Color? background;
+      if (disabled) {
+        textColor = textColor.withAlpha(80);
+      } else if (isSelected) {
+        background = selectedContainerColor ?? theme.colorScheme.primary;
+        textColor = Colors.white;
+      } else if (isToday) {
+        background =
+            todayContainerColor ?? theme.colorScheme.primary.withAlpha(51);
+      } else if (!inMonth) {
+        textColor = textColor.withAlpha(102);
+      }
+
+      final count = EventUtils.countEventsForDay(date, events);
+
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: disabled
+            ? null
+            : () {
+                onDateChanged(date);
+                if (!inMonth) {
+                  focus.value = isWeek
+                      ? _normalizeFocus(date, true)
+                      : JalaliUtils.gregorian(jd.$1, jd.$2, 1);
+                }
+              },
+        child: Container(
+          margin: const EdgeInsets.all(3),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: cellShape,
+            borderRadius:
+                cellShape == BoxShape.rectangle ? cellBorderRadius : null,
+            color: background,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                JalaliUtils.toPersianDigits(jd.$3),
+                style: (dayNumberStyle ??
+                        theme.textTheme.bodyLarge ??
+                        const TextStyle())
+                    .copyWith(color: textColor),
+              ),
+              if (count > 0 && !isWeek)
+                EventUtils.buildEventDots(
+                  count: count,
+                  color: dotColor ?? theme.colorScheme.primary,
+                  dotSize: dotSize,
+                  shape: eventDotShape,
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    Widget chevron(IconData icon, VoidCallback onTap) {
+      final style = chevronIconStyle != null
+          ? IconButton.styleFrom(
+              foregroundColor: chevronIconStyle?.color,
+              iconSize: chevronIconStyle?.size,
+            )
+          : null;
+      return IconButton(
+        onPressed: onTap,
+        icon: Icon(icon),
+        iconSize: chevronIconSize,
+        color: chevronIconColor,
+        padding: chevronIconPadding,
+        style: style,
+      );
+    }
+
+    final weekdaysRow = Row(
+      textDirection: TextDirection.ltr,
+      children: List.generate(7, (i) {
+        final wd = ((_startWeekday - 1 + i) % 7) + 1;
+        return Expanded(
+          child: Center(
+            child: Text(
+              weekNames[wd - 1],
+              style: weekdayLabelStyle ??
+                  theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: theme.colorScheme.onSurface.withAlpha(153),
+                  ),
+            ),
+          ),
+        );
+      }),
+    );
+
+    final rows = <Widget>[];
+    for (var week = 0; week < cellCount ~/ 7; week++) {
+      rows.add(
+        Expanded(
+          child: Row(
+            textDirection: TextDirection.ltr,
+            children: List.generate(7, (col) {
+              final date = gridStart.add(Duration(days: week * 7 + col));
+              return Expanded(child: dayCell(date));
+            }),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        Row(
+          textDirection: TextDirection.ltr,
+          children: [
+            chevron(Icons.chevron_left, goPrevious),
+            Expanded(
+              child: Center(
+                child: Text(
+                  title,
+                  style: monthTitleStyle ??
+                      theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.2,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                ),
+              ),
+            ),
+            chevron(Icons.chevron_right, goNext),
+          ],
+        ),
+        const SizedBox(height: 4),
+        weekdaysRow,
+        const SizedBox(height: 4),
+        SizedBox(
+          height: isWeek ? 52 : 300,
+          child: Column(children: rows),
+        ),
+      ],
     );
   }
 }

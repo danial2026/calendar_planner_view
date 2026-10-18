@@ -51,6 +51,8 @@ Explore all features and customization options:
 * Responsive design
 * Theme-aware styling
 * Event loading overlay
+* Jalali (Solar Hijri) calendar support with correct month lengths, leap years and Persian digits
+* Localization support (custom month/weekday names, RTL layouts)
 
 ## Installation
 
@@ -150,6 +152,22 @@ CalendarPlannerView(
   endHour: 18,
   onEventTap: (event) => print('Event tapped: ${event.title}'),
 )
+
+// Jalali (Persian) calendar with RTL layout
+CalendarPlannerView(
+  events: myEvents,
+  isJalali: true, // Real Jalali month grid; defaults to Persian names
+  datePickerPosition: DatePickerPosition.top,
+  todayLabel: 'امروز',
+  tomorrowLabel: 'فردا',
+  yesterdayLabel: 'دیروز',
+  onEventTap: (event) => print('Event tapped: ${event.title}'),
+  onDateChanged: (date) => print('Selected: $date'),
+)
+
+// Jalali utilities are exported for custom formatting
+final (year, month, day) = JalaliUtils.fromDate(DateTime.now());
+print('${JalaliUtils.monthNames[month - 1]} ${JalaliUtils.toPersianDigits(year)}');
 ```
 
 ## Live Demo

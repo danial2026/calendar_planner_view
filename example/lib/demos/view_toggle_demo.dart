@@ -133,7 +133,7 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceVariant.withAlpha(30),
+                color: theme.colorScheme.surfaceContainerHighest.withAlpha(30),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -336,7 +336,7 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 6, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: theme.colorScheme.surfaceVariant
+                                        color: theme.colorScheme.surfaceContainerHighest
                                             .withAlpha(100),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
@@ -426,7 +426,7 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('View Toggle Demo'),
-        backgroundColor: theme.colorScheme.surfaceVariant.withAlpha(100),
+        backgroundColor: theme.colorScheme.surfaceContainerHighest.withAlpha(100),
         elevation: 0,
         actions: [
           // View toggle switch
@@ -462,7 +462,7 @@ class _ViewToggleDemoState extends State<ViewToggleDemo> {
                     });
                   },
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  activeColor: theme.colorScheme.primary,
+                  activeThumbColor: theme.colorScheme.primary,
                 ),
               ],
             ),

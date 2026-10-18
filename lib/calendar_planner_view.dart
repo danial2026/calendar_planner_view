@@ -9,6 +9,7 @@ export 'src/models/event_utils.dart';
 export 'src/models/time_label_eums.dart';
 // Utils
 export 'src/utils/date_utils.dart';
+export 'src/utils/jalali_utils.dart';
 export 'src/utils/style_utils.dart';
 // Widgets
 export 'src/date_picker.dart';
