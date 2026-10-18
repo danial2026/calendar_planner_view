@@ -832,24 +832,45 @@ class _JalaliCalendar extends HookWidget {
                 cellShape == BoxShape.rectangle ? cellBorderRadius : null,
             color: background,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                JalaliUtils.toPersianDigits(jd.$3),
-                style: (dayNumberStyle ??
-                        theme.textTheme.bodyLarge ??
-                        const TextStyle())
-                    .copyWith(color: textColor),
-              ),
-              if (count > 0 && !isWeek)
-                EventUtils.buildEventDots(
-                  count: count,
-                  color: dotColor ?? theme.colorScheme.primary,
-                  dotSize: dotSize,
-                  shape: eventDotShape,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  JalaliUtils.toPersianDigits(jd.$3),
+                  style: (dayNumberStyle ??
+                          theme.textTheme.bodyLarge ??
+                          const TextStyle())
+                      .copyWith(color: textColor),
                 ),
-            ],
+                if (count > 0 && !isWeek) ...[
+                  const SizedBox(height: 3),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(count > 4 ? 4 : count, (i) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                        width: dotSize,
+                        height: dotSize,
+                        decoration: BoxDecoration(
+                          color: dotColor ?? theme.colorScheme.primary,
+                          shape: eventDotShape == EventDotShape.circle
+                              ? BoxShape.circle
+                              : BoxShape.rectangle,
+                          borderRadius: eventDotShape == EventDotShape.diamond
+                              ? BorderRadius.circular(dotSize / 2)
+                              : null,
+                        ),
+                        transform: eventDotShape == EventDotShape.diamond
+                            ? Matrix4.rotationZ(0.785398) // 45 degrees
+                            : null,
+                      );
+                    }),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
       );

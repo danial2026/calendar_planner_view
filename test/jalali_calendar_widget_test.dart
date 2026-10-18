@@ -69,4 +69,45 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('event dots do not overflow Jalali month day cells', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 580));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final now = DateTime.now();
+    final events = [
+      CalendarEvent(
+        title: 'Meeting',
+        startTime: DateTime(now.year, now.month, now.day, 10),
+      ),
+      CalendarEvent(
+        title: 'Standup',
+        startTime: DateTime(now.year, now.month, now.day, 12),
+      ),
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 340,
+              child: FlexibleDatePicker(
+                selectedDate: now,
+                onDateChanged: (_) {},
+                isJalali: true,
+                events: events,
+                dayNumberStyle: const TextStyle(fontSize: 22),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+  });
 }

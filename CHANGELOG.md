@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+
+* Fixed "BOTTOM OVERFLOWED" errors in Jalali day cells when a day has events: the event dots reused a marker widget with a 36px top padding that is designed for TableCalendar's bottom-anchored marker slot
+* Jalali day cells now scale their content down gracefully when space is tight (big custom `dayNumberStyle` fonts, text scaling), so they never overflow
+
 ## 0.3.4
 
 * Added `isJalali` flag to `CalendarPlannerView` and `FlexibleDatePicker` to render a real Jalali (Solar Hijri) calendar
