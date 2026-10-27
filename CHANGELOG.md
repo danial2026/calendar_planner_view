@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.8
+
+* Aligned modal header layout: the modal title logo icon and Today button icon now default to the same size (18.0) and titleMedium text style (matching font size 16.0).
+* Added modal customization options to `CalendarPlannerView`: `modalTitleIcon`, `modalTitleIconWidget`, `modalIconSize`, `modalTitleIconSize`, `modalTodayIcon`, `modalTodayIconWidget`, `modalTodayIconSize`, and `modalTodayIconColor`.
+* Added `Expanded` wrapper with ellipsis on modal title to prevent horizontal overflow when titles or button texts are long.
+
 ## 0.3.7
 
 * Fixed Jalali calendar grid text direction in RTL apps: removed hardcoded LTR text direction on weekdays row and day rows, allowing the weekdays and calendar days to properly flow from right to left in RTL locales (Farsi/Persian)

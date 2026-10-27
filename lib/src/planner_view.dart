@@ -166,6 +166,14 @@ class CalendarPlannerView extends HookWidget {
     this.calendarDatePickerButtonsWidget,
     this.modalTitle = 'Select Date',
     this.modalTitleStyle,
+    this.modalTitleIcon,
+    this.modalTitleIconWidget,
+    this.modalIconSize,
+    this.modalTitleIconSize,
+    this.modalTodayIcon,
+    this.modalTodayIconWidget,
+    this.modalTodayIconSize,
+    this.modalTodayIconColor,
     this.modalBackgroundColor,
     this.modalBorderRadius = 16.0,
     this.modalShadowColor,
@@ -484,6 +492,30 @@ class CalendarPlannerView extends HookWidget {
   /// Style for the modal title
   /// Controls the appearance of the modal dialog heading
   final TextStyle? modalTitleStyle;
+
+  /// IconData for the modal title logo (defaults to [Icons.calendar_month])
+  final IconData? modalTitleIcon;
+
+  /// Custom widget for the modal title logo
+  final Widget? modalTitleIconWidget;
+
+  /// Default icon size for modal header icons (defaults to 18.0)
+  final double? modalIconSize;
+
+  /// Icon size specifically for modal title logo (falls back to [modalIconSize] ?? 18.0)
+  final double? modalTitleIconSize;
+
+  /// IconData for the modal today button (defaults to [Icons.today])
+  final IconData? modalTodayIcon;
+
+  /// Custom widget for the modal today button icon
+  final Widget? modalTodayIconWidget;
+
+  /// Icon size specifically for the modal today button (falls back to [modalIconSize] ?? 18.0)
+  final double? modalTodayIconSize;
+
+  /// Icon color specifically for the modal today button
+  final Color? modalTodayIconColor;
 
   /// Background color for the modal
   /// Sets the background color of the date picker modal
@@ -860,63 +892,106 @@ class CalendarPlannerView extends HookWidget {
                                         Radius.circular(modalBorderRadius),
                                   ),
                                 ),
-                                child: Padding(
-                                  padding: modalHeaderPadding,
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.calendar_month,
-                                        color: modalIconColor ??
-                                            theme.colorScheme.onSurface,
-                                        size: 20,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        modalTitle,
-                                        style: modalTitleStyle ??
-                                            theme.textTheme.titleLarge
-                                                ?.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color:
-                                                  theme.colorScheme.onSurface,
+                                child: Builder(
+                                  builder: (context) {
+                                    final double effectiveIconSize =
+                                        modalIconSize ?? 18.0;
+                                    final double effectiveTitleIconSize =
+                                        modalTitleIconSize ?? effectiveIconSize;
+                                    final double effectiveTodayIconSize =
+                                        modalTodayIconSize ?? effectiveIconSize;
+                                    return Padding(
+                                      padding: modalHeaderPadding,
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                modalTitleIconWidget ??
+                                                    Icon(
+                                                      modalTitleIcon ??
+                                                          Icons.calendar_month,
+                                                      color: modalIconColor ??
+                                                          theme.colorScheme
+                                                              .onSurface,
+                                                      size:
+                                                          effectiveTitleIconSize,
+                                                    ),
+                                                const SizedBox(width: 8),
+                                                Flexible(
+                                                  child: Text(
+                                                    modalTitle,
+                                                    style: modalTitleStyle ??
+                                                        theme.textTheme
+                                                            .titleMedium
+                                                            ?.copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: theme
+                                                              .colorScheme
+                                                              .onSurface,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                      ),
-                                      const Spacer(),
-                                      TextButton.icon(
-                                        onPressed: () {
-                                          selectedDate.value = DateTime.now();
-                                          Navigator.pop(context);
-                                        },
-                                        style: modalTodayButtonStyle ??
-                                            TextButton.styleFrom(
-                                              foregroundColor:
-                                                  theme.colorScheme.onSurface,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 8),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                              ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          TextButton.icon(
+                                            onPressed: () {
+                                              selectedDate.value =
+                                                  DateTime.now();
+                                              Navigator.pop(context);
+                                            },
+                                            style: modalTodayButtonStyle ??
+                                                TextButton.styleFrom(
+                                                  foregroundColor:
+                                                      modalTodayButtonTextStyle
+                                                              ?.color ??
+                                                          theme.colorScheme
+                                                              .primary,
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 10,
+                                                      vertical: 6),
+                                                  minimumSize: Size.zero,
+                                                  tapTargetSize:
+                                                      MaterialTapTargetSize
+                                                          .shrinkWrap,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8),
+                                                  ),
+                                                ),
+                                            icon: modalTodayIconWidget ??
+                                                Icon(
+                                                  modalTodayIcon ?? Icons.today,
+                                                  size: effectiveTodayIconSize,
+                                                  color: modalTodayIconColor ??
+                                                      modalTodayButtonTextStyle
+                                                          ?.color ??
+                                                      modalIconColor ??
+                                                      theme
+                                                          .colorScheme.primary,
+                                                ),
+                                            label: Text(
+                                              todayLabel,
+                                              style:
+                                                  modalTodayButtonTextStyle ??
+                                                      theme.textTheme
+                                                          .titleMedium
+                                                          ?.copyWith(
+                                                        color: theme
+                                                            .colorScheme
+                                                            .primary,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
                                             ),
-                                        icon: Icon(
-                                          Icons.today,
-                                          size: 16,
-                                          color: modalIconColor ??
-                                              theme.colorScheme.onSurface,
-                                        ),
-                                        label: Text(
-                                          todayLabel,
-                                          style: modalTodayButtonTextStyle ??
-                                              theme.textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color:
-                                                    theme.colorScheme.primary,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                        ),
-                                      ),
+                                          ),
                                       const SizedBox(width: 4),
                                       if (modalShowCloseButton)
                                         IconButton(
@@ -938,6 +1013,8 @@ class CalendarPlannerView extends HookWidget {
                                         ),
                                     ],
                                   ),
+                                    );
+                                  },
                                 ),
                               ),
                               // Calendar content
