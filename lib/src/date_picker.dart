@@ -56,7 +56,7 @@ class FlexibleDatePicker extends HookWidget {
     Key? key,
     required this.selectedDate,
     required this.onDateChanged,
-    this.startingDayOfWeek = StartingDayOfWeek.monday,
+    this.startingDayOfWeek,
     this.availableCalendarFormats,
     this.displayMode = DatePickerDisplayMode.inline,
     this.minDate,
@@ -74,6 +74,8 @@ class FlexibleDatePicker extends HookWidget {
     this.cellBorderRadius,
     this.events = const [],
     this.dotColor,
+    this.selectedDotColor,
+    this.todayDotColor,
     this.dotSize = 5.0,
     this.eventDotShape = EventDotShape.circle,
     this.monthNames,
@@ -190,6 +192,12 @@ class FlexibleDatePicker extends HookWidget {
 
   /// Color for event indicator dots
   final Color? dotColor;
+
+  /// Color for event indicator dots on the selected day
+  final Color? selectedDotColor;
+
+  /// Color for event indicator dots on today when not selected
+  final Color? todayDotColor;
 
   /// Size of event indicator dots
   final double dotSize;
@@ -358,9 +366,16 @@ class FlexibleDatePicker extends HookWidget {
     Widget Function(BuildContext, DateTime, DateTime) eventDotsBuilder =
         (context, day, focusedDay) {
       final count = eventCountForDay(day);
+      final isSelected = CalendarDateUtils.isSameDay(selectedDate, day);
+      final isToday = CalendarDateUtils.isSameDay(DateTime.now(), day);
+      final effectiveColor = isSelected
+          ? (selectedDotColor ?? Colors.white)
+          : (isToday && todayDotColor != null
+              ? todayDotColor!
+              : (dotColor ?? theme.colorScheme.primary));
       return EventUtils.buildEventDots(
         count: count,
-        color: dotColor ?? theme.colorScheme.primary,
+        color: effectiveColor,
         dotSize: dotSize,
         shape: eventDotShape,
       );
@@ -509,6 +524,7 @@ class FlexibleDatePicker extends HookWidget {
                       calendarFormat: calendarFormat.value,
                       startingDayOfWeek:
                           startingDayOfWeek ?? StartingDayOfWeek.saturday,
+                      locale: locale,
                       monthNames: monthNames,
                       weekdayNames: weekdayNames,
                       minDate: minDate,
@@ -524,6 +540,8 @@ class FlexibleDatePicker extends HookWidget {
                           theme.colorScheme.primary.withAlpha(51),
                       defaultTextColor: theme.colorScheme.onSurface,
                       dotColor: dotColor ?? theme.colorScheme.primary,
+                      selectedDotColor: selectedDotColor,
+                      todayDotColor: todayDotColor,
                       dotSize: dotSize,
                       eventDotShape: eventDotShape,
                       chevronIconColor:
@@ -667,7 +685,10 @@ class _JalaliCalendar extends HookWidget {
     this.selectedContainerColor,
     this.todayContainerColor,
     this.defaultTextColor,
+    this.locale,
     this.dotColor,
+    this.selectedDotColor,
+    this.todayDotColor,
     this.dotSize = 5.0,
     this.eventDotShape = EventDotShape.circle,
     this.chevronIconColor,
@@ -694,7 +715,10 @@ class _JalaliCalendar extends HookWidget {
   final Color? selectedContainerColor;
   final Color? todayContainerColor;
   final Color? defaultTextColor;
+  final String? locale;
   final Color? dotColor;
+  final Color? selectedDotColor;
+  final Color? todayDotColor;
   final double dotSize;
   final EventDotShape eventDotShape;
   final Color? chevronIconColor;
@@ -728,6 +752,13 @@ class _JalaliCalendar extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isWeek = calendarFormat == CalendarFormat.week;
+    final ambientDirection = Directionality.maybeOf(context);
+    final isRtl = ambientDirection == TextDirection.rtl ||
+        (locale?.toLowerCase().startsWith('fa') ?? false) ||
+        (locale?.toLowerCase().startsWith('ar') ?? false);
+    final effectiveDirection = isRtl
+        ? TextDirection.rtl
+        : (ambientDirection ?? TextDirection.ltr);
     final focus = useState<DateTime>(_normalizeFocus(selectedDate, isWeek));
 
     useEffect(() {
@@ -844,17 +875,22 @@ class _JalaliCalendar extends HookWidget {
                           const TextStyle())
                       .copyWith(color: textColor),
                 ),
-                if (count > 0 && !isWeek) ...[
+                if (count > 0) ...[
                   const SizedBox(height: 3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(count > 4 ? 4 : count, (i) {
+                      final effectiveDotColor = isSelected
+                          ? (selectedDotColor ?? Colors.white)
+                          : (isToday && todayDotColor != null
+                              ? todayDotColor!
+                              : (dotColor ?? theme.colorScheme.primary));
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 1.5),
                         width: dotSize,
                         height: dotSize,
                         decoration: BoxDecoration(
-                          color: dotColor ?? theme.colorScheme.primary,
+                          color: effectiveDotColor,
                           shape: eventDotShape == EventDotShape.circle
                               ? BoxShape.circle
                               : BoxShape.rectangle,
@@ -894,7 +930,6 @@ class _JalaliCalendar extends HookWidget {
     }
 
     final weekdaysRow = Row(
-      textDirection: TextDirection.ltr,
       children: List.generate(7, (i) {
         final wd = ((_startWeekday - 1 + i) % 7) + 1;
         return Expanded(
@@ -917,7 +952,6 @@ class _JalaliCalendar extends HookWidget {
       rows.add(
         Expanded(
           child: Row(
-            textDirection: TextDirection.ltr,
             children: List.generate(7, (col) {
               final date = gridStart.add(Duration(days: week * 7 + col));
               return Expanded(child: dayCell(date));
@@ -927,35 +961,38 @@ class _JalaliCalendar extends HookWidget {
       );
     }
 
-    return Column(
-      children: [
-        Row(
-          children: [
-            chevron(Icons.chevron_left, goPrevious),
-            Expanded(
-              child: Center(
-                child: Text(
-                  title,
-                  style: monthTitleStyle ??
-                      theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
-                        color: theme.colorScheme.onSurface,
-                      ),
+    return Directionality(
+      textDirection: effectiveDirection,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              chevron(Icons.chevron_left, goPrevious),
+              Expanded(
+                child: Center(
+                  child: Text(
+                    title,
+                    style: monthTitleStyle ??
+                        theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.2,
+                          color: theme.colorScheme.onSurface,
+                        ),
+                  ),
                 ),
               ),
-            ),
-            chevron(Icons.chevron_right, goNext),
-          ],
-        ),
-        const SizedBox(height: 4),
-        weekdaysRow,
-        const SizedBox(height: 4),
-        SizedBox(
-          height: isWeek ? 52 : 300,
-          child: Column(children: rows),
-        ),
-      ],
+              chevron(Icons.chevron_right, goNext),
+            ],
+          ),
+          const SizedBox(height: 4),
+          weekdaysRow,
+          const SizedBox(height: 4),
+          SizedBox(
+            height: isWeek ? 52 : 300,
+            child: Column(children: rows),
+          ),
+        ],
+      ),
     );
   }
 }

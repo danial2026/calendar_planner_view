@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.7
+
+* Fixed Jalali calendar grid text direction in RTL apps: removed hardcoded LTR text direction on weekdays row and day rows, allowing the weekdays and calendar days to properly flow from right to left in RTL locales (Farsi/Persian)
+* Fixed event dots display in week view: removed `!isWeek` restriction that was hiding event dots under dates in week view
+* Added `selectedDotColor` and `todayDotColor` customization properties to `CalendarPlannerView` and `FlexibleDatePicker` (defaulting selected day dot color to white so dots remain clearly visible against the selected day container color)
+* In `FlexibleDatePicker`, default `startingDayOfWeek` to `StartingDayOfWeek.saturday` when `isJalali` is enabled
+
 ## 0.3.6
 
 * Fixed the Jalali month-navigation chevrons in RTL apps: the header row was pinned to LTR while the chevron glyphs auto-mirror with the text direction, which made the arrows point inwards and keep LTR positions

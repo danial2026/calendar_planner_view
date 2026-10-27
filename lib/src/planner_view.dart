@@ -113,6 +113,8 @@ class CalendarPlannerView extends HookWidget {
     this.weekTitleStyle,
     this.dayTitleStyle,
     this.dotColor,
+    this.selectedDotColor,
+    this.todayDotColor,
     this.dotSize = 5.0,
     this.eventDotShape = EventDotShape.circle,
     this.calendarTitle = 'Calendar',
@@ -345,6 +347,12 @@ class CalendarPlannerView extends HookWidget {
   /// Color for event indicator dots
   /// Sets the color of the dots shown under dates with events
   final Color? dotColor;
+
+  /// Color for event indicator dots on the selected day
+  final Color? selectedDotColor;
+
+  /// Color for event indicator dots on today when not selected
+  final Color? todayDotColor;
 
   /// Size of event indicator dots
   /// Controls the diameter of the event dots
@@ -957,6 +965,8 @@ class CalendarPlannerView extends HookWidget {
                                   cellBorderRadius: datePickerBorderRadius,
                                   events: events,
                                   dotColor: dotColor,
+                                  selectedDotColor: selectedDotColor,
+                                  todayDotColor: todayDotColor,
                                   dotSize: dotSize,
                                   eventDotShape: eventDotShape,
                                   monthNames: monthNames,
@@ -1084,6 +1094,8 @@ class CalendarPlannerView extends HookWidget {
             cellBorderRadius: datePickerBorderRadius,
             events: events,
             dotColor: dotColor,
+            selectedDotColor: selectedDotColor,
+            todayDotColor: todayDotColor,
             dotSize: dotSize,
             eventDotShape: eventDotShape,
             monthNames: monthNames,
@@ -1157,6 +1169,8 @@ class CalendarPlannerView extends HookWidget {
             cellBorderRadius: datePickerBorderRadius,
             events: events,
             dotColor: dotColor,
+            selectedDotColor: selectedDotColor,
+            todayDotColor: todayDotColor,
             dotSize: dotSize,
             eventDotShape: eventDotShape,
             monthNames: monthNames,

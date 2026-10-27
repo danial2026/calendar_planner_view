@@ -1,3 +1,4 @@
+import 'package:table_calendar/table_calendar.dart';
 import 'package:calendar_planner_view/calendar_planner_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -144,6 +145,108 @@ void main() {
       ),
     );
     await tester.pump();
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('RTL Jalali calendar days and weekdays flow from right to left', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    // 1403/01/01 is Wednesday. Saturday is start of week.
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: FlexibleDatePicker(
+              selectedDate: DateTime(2024, 3, 20),
+              onDateChanged: (_) {},
+              isJalali: true,
+              outsideDaysVisible: false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    // Weekdays row: Saturday ('ش') should be to the right of Sunday ('ی')
+    final satHeader = tester.getCenter(find.text('ش'));
+    final sunHeader = tester.getCenter(find.text('ی'));
+    expect(satHeader.dx, greaterThan(sunHeader.dx),
+        reason: 'In RTL, Saturday header must be on the right of Sunday header');
+
+    // Friday ('ج') is the last day of week and should be on the far left
+    final friHeader = tester.getCenter(find.text('ج'));
+    expect(sunHeader.dx, greaterThan(friHeader.dx),
+        reason: 'In RTL, Sunday header must be on the right of Friday header');
+
+    // In 1403/01, Wednesday is day 1 ('۱') and Thursday is day 2 ('۲')
+    final day1 = tester.getCenter(find.text('۱'));
+    final day2 = tester.getCenter(find.text('۲'));
+    expect(day1.dx, greaterThan(day2.dx),
+        reason: 'In RTL, day 1 must be on the right of day 2');
+  });
+
+  testWidgets('event dots render in week view and on selected day in Jalali mode', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(430, 580));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final selected = DateTime(2024, 3, 20); // 1 Farvardin 1403
+    final events = [
+      CalendarEvent(
+        title: 'Event 1',
+        startTime: DateTime(2024, 3, 20, 10),
+      ),
+      CalendarEvent(
+        title: 'Event 2',
+        startTime: DateTime(2024, 3, 21, 11), // 2 Farvardin 1403
+      ),
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FlexibleDatePicker(
+            selectedDate: selected,
+            onDateChanged: (_) {},
+            isJalali: true,
+            calendarView: CalendarFormat.week,
+            events: events,
+            dotColor: Colors.pink,
+            selectedContainerColor: Colors.pink,
+            selectedDotColor: Colors.white,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    // Check containers that represent dots (dotSize 5x5)
+    final dotContainers = tester.widgetList<Container>(find.byType(Container)).where((c) {
+      final dec = c.decoration;
+      if (dec is BoxDecoration) {
+        return c.constraints?.maxWidth == 5.0 || (dec.shape == BoxShape.circle && dec.color != null);
+      }
+      return false;
+    }).toList();
+
+    // Dots should be present in week view
+    expect(dotContainers.isNotEmpty, isTrue,
+        reason: 'Event dots must be rendered in week view');
+
+    // Selected day dots should be white (not pink on pink)
+    final whiteDots = dotContainers.where((c) {
+      final dec = c.decoration as BoxDecoration?;
+      return dec?.color == Colors.white;
+    }).toList();
+    expect(whiteDots.isNotEmpty, isTrue,
+        reason: 'Selected day dots should have white color for visibility');
 
     expect(tester.takeException(), isNull);
   });
