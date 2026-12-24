@@ -46,11 +46,12 @@ Explore all features and customization options:
 * Customizable date picker
 * Dropdown styling customization
 * Sticky time labels
-* Event dot indicators
+* Event dot indicators, with customizable default, selected and today dot colors
 * Multi-column layout support
 * Responsive design
 * Theme-aware styling
 * Event loading overlay
+* Customizable modal date picker header (icons, icon sizes, icon colors, title)
 * Jalali (Solar Hijri) calendar support with correct month lengths, leap years and Persian digits
 * Localization support (custom month/weekday names, RTL layouts)
 
@@ -168,6 +169,40 @@ CalendarPlannerView(
 // Jalali utilities are exported for custom formatting
 final (year, month, day) = JalaliUtils.fromDate(DateTime.now());
 print('${JalaliUtils.monthNames[month - 1]} ${JalaliUtils.toPersianDigits(year)}');
+```
+
+### Modal Customization
+
+When `datePickerPosition: DatePickerPosition.modal` is used, the modal header can be customized:
+
+```dart
+CalendarPlannerView(
+  events: myEvents,
+  datePickerPosition: DatePickerPosition.modal,
+  modalTitle: 'Select Date',
+  modalTitleIcon: Icons.calendar_today,        // Title logo icon
+  modalTitleIconWidget: null,                  // Or supply a custom widget
+  modalTitleIconSize: 18,                      // Defaults to modalIconSize
+  modalIconSize: 18,                           // Base icon size for header icons
+  modalTodayIcon: Icons.today,                 // Today button icon
+  modalTodayIconWidget: null,                  // Or supply a custom widget
+  modalTodayIconSize: 18,
+  modalTodayIconColor: Colors.blue,
+  modalTitleStyle: TextStyle(fontWeight: FontWeight.bold),
+  modalTodayButtonStyle: ButtonStyle(),
+  modalTodayButtonTextStyle: TextStyle(),
+  modalShowCloseButton: true,
+)
+
+// Customize event dot colors
+CalendarPlannerView(
+  events: myEvents,
+  dotColor: Colors.blue,          // Regular day dots
+  selectedDotColor: Colors.white, // Dots on the selected day (defaults to white)
+  todayDotColor: Colors.blue,     // Dots on today
+  dotSize: 5.0,
+  eventDotShape: EventDotShape.circle,
+)
 ```
 
 ## Live Demo
